@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>DesignHub - Login</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h1>DesignHub</h1>
+      <p>Create beautiful designs like Canva</p>
+
+      <div class="tabs">
+        <button onclick="showLogin()">Login</button>
+        <button onclick="showSignup()">Signup</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Enter email" required>
+        <input type="password" id="loginPassword" placeholder="Enter password" required>
+        <button type="submit">Login</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <h2>Signup</h2>
+        <input type="text" id="signupName" placeholder="Enter name" required>
+        <input type="email" id="signupEmail" placeholder="Enter email" required>
+        <input type="password" id="signupPassword" placeholder="Enter password" required>
+        <button type="submit">Create Account</button>
+      </form>
+
+      <button class="guest-btn" onclick="continueAsGuest()">Continue as Guest</button>
+    </div>
+  </div>
+
+  <script src="./js/auth.js"></script>
+</body>
+
+</html>

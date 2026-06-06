@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>DesignHub - Saved Designs</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+  <div class="saved-page">
+
+    <div class="gallery-header">
+      <div>
+        <h1>Saved Designs</h1>
+        <p>Your saved templates will appear here</p>
+      </div>
+
+      <button onclick="goDashboard()">Back to Dashboard</button>
+    </div>
+
+    <div class="saved-grid" id="savedGrid"></div>
+    <div class="design-view-modal" id="designViewModal">
+      <div class="design-view-box">
+        <button class="close-view-btn" onclick="closeSavedPreview()">×</button>
+
+        <h2 id="previewTitle">Saved Design</h2>
+
+        <img id="previewImage" src="" alt="saved design preview">
+
+        <div class="preview-actions">
+          <button onclick="downloadPreviewDesign()">Download</button>
+          <button onclick="closeSavedPreview()">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./js/saved.js"></script>
+</body>
+
+</html>

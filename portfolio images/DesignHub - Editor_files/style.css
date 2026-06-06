@@ -1,0 +1,3809 @@
+/* =====================================================
+   DESIGNHUB FINAL CANVA-STYLE CSS
+   Replace full css/style.css with this file.
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #111827;
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, .18), transparent 32%), radial-gradient(circle at top right, rgba(236, 72, 153, .14), transparent 32%), linear-gradient(135deg, #f8fafc, #eef2ff);
+  overflow-x: hidden
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit
+}
+
+button {
+  cursor: pointer
+}
+
+.hidden,
+.hidden-tool-section {
+  display: none !important
+}
+
+.danger-btn,
+.delete-btn {
+  background: #ef4444 !important
+}
+
+/* AUTH */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, .28), transparent 24%), radial-gradient(circle at 85% 20%, rgba(236, 72, 153, .24), transparent 28%), linear-gradient(135deg, #667eea, #764ba2)
+}
+
+.auth-card {
+  width: min(440px, 100%);
+  padding: 36px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 28px 70px rgba(15, 23, 42, .28)
+}
+
+.auth-card h1 {
+  font-size: 44px;
+  font-weight: 950;
+  color: #6d28d9
+}
+
+.auth-card p {
+  color: #64748b;
+  margin: 10px 0 26px
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px
+}
+
+.tabs button {
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-weight: 900
+}
+
+.auth-form h2 {
+  margin-bottom: 16px;
+  color: #111827
+}
+
+.auth-form input,
+.auth-form button,
+.guest-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  font-size: 15px
+}
+
+.auth-form button,
+.guest-btn {
+  border: none;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: white;
+  font-weight: 900
+}
+
+.guest-btn {
+  background: #111827
+}
+
+/* NAV */
+.top-nav,
+.navbar,
+.dashboard-nav,
+header {
+  width: 100%;
+  min-height: 86px;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: rgba(255, 255, 255, .84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(124, 58, 237, .12);
+  box-shadow: 0 12px 35px rgba(15, 23, 42, .08);
+  position: sticky;
+  top: 0;
+  z-index: 1000
+}
+
+.top-nav h2,
+.logo,
+.navbar h1,
+.dashboard-nav h1,
+header h1 {
+  font-size: 34px;
+  font-weight: 950;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #6d28d9, #9333ea, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent
+}
+
+.nav-actions,
+.nav-buttons {
+  display: flex;
+  gap: 14px;
+  align-items: center
+}
+
+.top-nav button,
+.navbar button,
+.dashboard-nav button,
+header button {
+  border: none;
+  padding: 14px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 14px 30px rgba(124, 58, 237, .25);
+  transition: .28s
+}
+
+.top-nav button:hover,
+.navbar button:hover,
+.dashboard-nav button:hover,
+header button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 42px rgba(124, 58, 237, .36)
+}
+
+/* DASHBOARD */
+.dashboard,
+.dashboard-page,
+.main-dashboard,
+.category-section {
+  width: 100%;
+  min-height: calc(100vh - 86px);
+  padding: 70px 55px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, .20), transparent 34%), radial-gradient(circle at top right, rgba(236, 72, 153, .14), transparent 34%), linear-gradient(135deg, #f8fafc, #eef2ff)
+}
+
+.dashboard::before,
+.dashboard-page::before,
+.main-dashboard::before,
+.category-section::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  top: -170px;
+  left: -150px;
+  filter: blur(18px);
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(124, 58, 237, .30), rgba(236, 72, 153, .20))
+}
+
+.dashboard::after,
+.dashboard-page::after,
+.main-dashboard::after,
+.category-section::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  bottom: -160px;
+  right: -130px;
+  filter: blur(18px);
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, .18), rgba(16, 185, 129, .14))
+}
+
+.dashboard-hero {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 55px
+}
+
+.dashboard h1,
+.dashboard-page h1,
+.main-dashboard h1,
+.category-section h1,
+.dashboard-hero h1 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(42px, 5vw, 70px);
+  line-height: 1.05;
+  font-weight: 950;
+  letter-spacing: -2px;
+  color: #0f172a;
+  margin-bottom: 14px
+}
+
+.dashboard p,
+.dashboard-page p,
+.main-dashboard p,
+.category-section p,
+.dashboard-hero p {
+  position: relative;
+  z-index: 2;
+  font-size: 22px;
+  color: #64748b;
+  margin-bottom: 35px
+}
+
+.category-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(230px, 1fr));
+  gap: 32px
+}
+
+.category-card {
+  width: 100%;
+  height: 270px;
+  padding: 28px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid rgba(255, 255, 255, .78);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, .10);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: .35s
+}
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: .35s;
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, .20), transparent 35%), radial-gradient(circle at bottom right, rgba(236, 72, 153, .16), transparent 35%)
+}
+
+.category-card::after {
+  content: "Start Design →";
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  white-space: nowrap;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .9);
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
+  transition: .35s
+}
+
+.category-card:hover {
+  transform: translateY(-12px) scale(1.025);
+  box-shadow: 0 30px 70px rgba(124, 58, 237, .25)
+}
+
+.category-card:hover::before,
+.category-card:hover::after {
+  opacity: 1
+}
+
+.category-card:hover::after {
+  transform: translate(-50%, 0)
+}
+
+.category-card>div,
+.category-card div:first-child,
+.category-card .icon {
+  width: 92px;
+  height: 92px;
+  min-width: 92px;
+  min-height: 92px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ede9fe, #fce7f3);
+  box-shadow: 0 18px 35px rgba(124, 58, 237, .18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: relative;
+  z-index: 2;
+  transition: .35s
+}
+
+.category-card:hover div:first-child,
+.category-card:hover .icon {
+  transform: rotate(-6deg) scale(1.12);
+  background: linear-gradient(135deg, #7c3aed, #ec4899)
+}
+
+.category-card h2 {
+  position: relative;
+  z-index: 2;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 950;
+  color: #020617;
+  letter-spacing: -.8px;
+  transition: .35s
+}
+
+.category-card:hover h2 {
+  color: #6d28d9
+}
+
+/* GALLERY / SAVED */
+.gallery-page,
+.saved-page {
+  min-height: 100vh;
+  padding: 48px 55px;
+  background: radial-gradient(circle at 10% 10%, rgba(124, 58, 237, .24), transparent 28%), radial-gradient(circle at 90% 8%, rgba(236, 72, 153, .18), transparent 28%), radial-gradient(circle at 50% 100%, rgba(59, 130, 246, .16), transparent 32%), linear-gradient(135deg, #f8fafc, #eef2ff);
+  position: relative;
+  overflow-x: hidden
+}
+
+.gallery-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(124, 58, 237, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(124, 58, 237, .06) 1px, transparent 1px);
+  background-size: 55px 55px;
+  pointer-events: none;
+  z-index: 0
+}
+
+.gallery-header {
+  position: relative;
+  z-index: 2;
+  max-width: 1500px;
+  margin: 0 auto 48px;
+  padding: 38px 44px;
+  border-radius: 36px;
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, .86);
+  box-shadow: 0 25px 70px rgba(15, 23, 42, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  animation: galleryHeaderIn .8s ease both
+}
+
+.gallery-header::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -80px;
+  top: -110px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, .25), rgba(236, 72, 153, .20));
+  border-radius: 50%;
+  filter: blur(5px);
+  z-index: -1
+}
+
+.gallery-header h1 {
+  font-size: clamp(40px, 5vw, 62px);
+  font-weight: 950;
+  letter-spacing: -2px;
+  color: #0f172a;
+  margin-bottom: 10px
+}
+
+.gallery-header p {
+  font-size: 20px;
+  color: #64748b;
+  font-weight: 500
+}
+
+.gallery-header button {
+  padding: 17px 36px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #7c3aed, #9333ea, #ec4899);
+  color: white;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 16px 36px rgba(124, 58, 237, .32);
+  transition: .35s
+}
+
+.gallery-header button:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 24px 52px rgba(124, 58, 237, .45)
+}
+
+.template-grid,
+.saved-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 34px
+}
+
+.template-card-img,
+.saved-card {
+  position: relative;
+  padding: 16px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, .84);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, .12), inset 0 1px 0 rgba(255, 255, 255, .90);
+  overflow: hidden;
+  transition: .4s;
+  animation: cardPopIn .75s ease both
+}
+
+.template-card-img::before,
+.saved-card::before {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -120%;
+  width: 70%;
+  height: 260%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .65), transparent);
+  transform: rotate(25deg);
+  transition: .7s;
+  z-index: 5;
+  pointer-events: none
+}
+
+.template-card-img:hover::before,
+.saved-card:hover::before {
+  left: 130%
+}
+
+.template-card-img:hover,
+.saved-card:hover {
+  transform: translateY(-14px) scale(1.025);
+  box-shadow: 0 35px 85px rgba(124, 58, 237, .28), inset 0 1px 0 rgba(255, 255, 255, .95)
+}
+
+.template-badge {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  z-index: 8;
+  background: rgba(15, 23, 42, .88);
+  color: white;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900
+}
+
+.template-preview {
+  width: 100%;
+  height: 390px;
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(circle at top left, rgba(124, 58, 237, .26), transparent 38%), radial-gradient(circle at bottom right, rgba(236, 72, 153, .22), transparent 38%), linear-gradient(135deg, #fff, #f5f3ff)
+}
+
+.template-preview img,
+.template-card-img img,
+.saved-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+  transition: .55s
+}
+
+.template-card-img:hover .template-preview img {
+  transform: scale(1.10) rotate(1deg);
+  filter: brightness(.82) saturate(1.12)
+}
+
+.template-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, .82), transparent 58%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .4s
+}
+
+.template-card-img:hover .template-overlay {
+  opacity: 1;
+  transform: translateY(0)
+}
+
+.template-overlay h3 {
+  font-size: 26px;
+  font-weight: 950;
+  margin-bottom: 6px
+}
+
+.template-info {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px
+}
+
+.template-info h3 {
+  font-size: 20px;
+  font-weight: 950;
+  color: #0f172a
+}
+
+.template-info p {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600
+}
+
+.template-info span {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 13px;
+  font-weight: 850
+}
+
+.template-info button,
+.template-card-img button,
+.saved-card button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #7c3aed, #9333ea, #ec4899);
+  color: white;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: 0 15px 34px rgba(124, 58, 237, .28);
+  transition: .32s
+}
+
+.template-info button:hover,
+.template-card-img button:hover,
+.saved-card button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(124, 58, 237, .42)
+}
+
+.saved-preview {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  border-radius: 14px;
+  overflow: hidden
+}
+
+.saved-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.saved-text {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 25px;
+  color: white;
+  text-shadow: 2px 2px 6px black
+}
+
+.saved-date {
+  margin-top: 10px;
+  color: #666;
+  font-size: 14px
+}
+
+/* EDITOR */
+.editor-page {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  padding: 22px;
+  background: #eef2ff;
+  overflow: hidden
+}
+
+.editor-sidebar {
+  width: 100%;
+  height: calc(100vh - 44px);
+  margin: 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: #111827;
+  color: white;
+  overflow-y: auto;
+  position: sticky;
+  top: 22px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, .25)
+}
+
+.editor-sidebar h2 {
+  font-size: 30px;
+  color: #a78bfa;
+  margin-bottom: 18px;
+  background: #111827;
+  position: sticky;
+  top: -20px;
+  z-index: 50;
+  padding: 10px 0 16px
+}
+
+.editor-sidebar hr {
+  display: none
+}
+
+.editor-sidebar label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 7px;
+  font-size: 15px;
+  font-weight: bold
+}
+
+.editor-sidebar input,
+.editor-sidebar textarea,
+.editor-sidebar select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: none;
+  outline: none
+}
+
+.editor-sidebar button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #7c3aed;
+  color: white;
+  font-weight: bold
+}
+
+.editor-sidebar::-webkit-scrollbar,
+.editor-preview::-webkit-scrollbar {
+  width: 8px
+}
+
+.editor-sidebar::-webkit-scrollbar-thumb,
+.editor-preview::-webkit-scrollbar-thumb {
+  background: #7c3aed;
+  border-radius: 20px
+}
+
+.accordion-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 15px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 14px;
+  background: #1f2937;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: .25s
+}
+
+.accordion-btn:hover,
+.accordion-btn.active {
+  background: linear-gradient(135deg, #7c3aed, #9333ea)
+}
+
+.accordion-panel {
+  display: none;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 12px
+}
+
+.accordion-panel.active {
+  display: block;
+  animation: panelOpen .25s ease both
+}
+
+.accordion-panel label {
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 12px;
+  margin-bottom: 6px
+}
+
+.accordion-panel input,
+.accordion-panel textarea,
+.accordion-panel select {
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  background: #f8fafc;
+  color: #111827;
+  margin-bottom: 8px
+}
+
+.accordion-panel button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 12px;
+  background: #7c3aed;
+  color: white;
+  font-weight: 800;
+  margin-top: 8px
+}
+
+.tool-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px
+}
+
+.tool-row button {
+  width: 100%
+}
+
+.tool-search {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  margin-bottom: 14px;
+  font-size: 15px;
+  background: #f8fafc;
+  color: #111827
+}
+
+.quick-preset-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 16px
+}
+
+.quick-preset-buttons button {
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7c3aed, #ec4899)
+}
+
+.editor-preview {
+  width: 100%;
+  height: calc(100vh - 44px);
+  padding: 22px;
+  border-radius: 22px;
+  background: #f8fafc;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06)
+}
+
+.editor-top {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 16px
+}
+
+.editor-top h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 900;
+  color: #111827;
+  margin-bottom: 5px
+}
+
+.editor-top p {
+  font-size: 16px;
+  color: #64748b
+}
+
+.design-canvas {
+  width: min(560px, 100%);
+  height: min(620px, calc(100vh - 150px));
+  min-height: 430px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 22px 55px rgba(15, 23, 42, .22), 0 0 0 8px rgba(255, 255, 255, .9);
+  transition: .3s
+}
+
+#templateImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: white;
+  transition: .3s
+}
+
+.design-canvas.square {
+  width: min(560px, 100%);
+  height: min(560px, calc(100vh - 150px))
+}
+
+.design-canvas.story {
+  width: min(390px, 100%);
+  height: min(680px, calc(100vh - 150px))
+}
+
+.design-canvas.banner {
+  width: min(760px, 100%);
+  height: min(430px, calc(100vh - 150px))
+}
+
+/* CANVAS ELEMENTS */
+.text-layer {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 50px;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  cursor: move;
+  user-select: none;
+  z-index: 20;
+  min-width: 200px;
+  border-radius: 18px
+}
+
+.text-layer h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.05;
+  margin-bottom: 10px;
+  text-shadow: 0 5px 18px rgba(0, 0, 0, .65), 0 2px 4px rgba(0, 0, 0, .45)
+}
+
+.text-layer p {
+  font-size: clamp(18px, 2vw, 24px);
+  text-shadow: 0 4px 14px rgba(0, 0, 0, .65), 0 2px 4px rgba(0, 0, 0, .45)
+}
+
+.second-text-layer {
+  position: absolute;
+  top: 250px;
+  left: 120px;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px black;
+  cursor: move;
+  display: none;
+  z-index: 11;
+  user-select: none
+}
+
+#extraImage {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  border-radius: 16px;
+  display: none;
+  border: 4px solid white;
+  transition: .3s
+}
+
+#overlayLayer {
+  position: absolute;
+  inset: 0;
+  background: black;
+  opacity: 0;
+  pointer-events: none
+}
+
+#stickerBox,
+#duplicateStickerBox {
+  position: absolute;
+  top: 35px;
+  left: 35px;
+  font-size: 65px;
+  z-index: 5;
+  cursor: move
+}
+
+#duplicateStickerBox {
+  top: 120px;
+  left: 120px;
+  z-index: 6;
+  display: none
+}
+
+#shapeBox {
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  width: 120px;
+  height: 120px;
+  background: white;
+  z-index: 4;
+  display: none;
+  opacity: .8
+}
+
+#shapeBox.circle {
+  border-radius: 50%
+}
+
+#shapeBox.rectangle {
+  border-radius: 12px
+}
+
+#shapeBox.line {
+  height: 8px;
+  border-radius: 20px
+}
+
+#gridLayer {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, .25) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .25) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 30;
+  display: none;
+  pointer-events: none
+}
+
+#patternLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+  opacity: .35
+}
+
+.pattern-dots {
+  background-image: radial-gradient(white 2px, transparent 2px);
+  background-size: 28px 28px
+}
+
+.pattern-lines {
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .4) 0, rgba(255, 255, 255, .4) 2px, transparent 2px, transparent 18px)
+}
+
+.pattern-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, .35) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .35) 1px, transparent 1px);
+  background-size: 35px 35px
+}
+
+#confettiLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35
+}
+
+.confetti {
+  position: absolute;
+  font-size: 22px
+}
+
+.glass-bg {
+  background: rgba(255, 255, 255, .18) !important;
+  backdrop-filter: blur(8px);
+  padding: 18px !important;
+  border-radius: 18px !important
+}
+
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent
+}
+
+.glow-text {
+  text-shadow: 0 0 8px white, 0 0 18px white, 0 0 28px #a78bfa !important
+}
+
+.gradient-border-style {
+  border: 8px solid transparent !important;
+  background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #7c3aed, #ec4899, #facc15) border-box !important
+}
+
+.neon-frame-style {
+  box-shadow: 0 0 12px #a78bfa, 0 0 25px #7c3aed, 0 0 45px #ec4899 !important
+}
+
+.text-box-shadow-style {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35)
+}
+
+.sticker-bg-style {
+  padding: 10px 16px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25)
+}
+
+.locked-text {
+  cursor: not-allowed !important;
+  outline: 2px dashed red
+}
+
+/* DYNAMIC ELEMENTS */
+#watermarkBox,
+#tagBox,
+#saleBadge,
+#badgeBox,
+#footerBox,
+#qrBox,
+#socialBox,
+#contactBox,
+#locationBox,
+#eventDateBox,
+#ribbonBox,
+#transparentOverlayBox,
+#ratingBox,
+#discountCircle,
+#priceBox,
+#ctaButtonBox,
+#websiteBox,
+#emailBox,
+#hashtagBox,
+#headerBarBox,
+#leftPanelBox,
+#rightPanelBox,
+#centerHighlightBox,
+#decorBorderBox,
+#dividerBox,
+#spotlightBox,
+#blurCardBox,
+#nameLabelBox,
+#brandLabelBox,
+#timeLabelBox,
+#couponBox,
+#calloutBox,
+#arrowBox,
+#reviewBox,
+#checklistBox,
+#beforeAfterBox,
+#timerBox,
+#profileCircleBox,
+#speechBubbleBox,
+#logoTextBox,
+#topFadeBox,
+#bottomFadeBox,
+#circleHighlightBox,
+#posterLabelBox,
+#quoteBox,
+#testimonialBox,
+#countdownBadge,
+#sponsoredLabel,
+#featureTagsBox,
+#decorDotsBox,
+#waveBottomBox,
+#diagonalOverlayBox,
+#premiumStampBox,
+#productFrameBox,
+#productNameBox,
+#oldPriceBox,
+#newPriceBox,
+#freeDeliveryBox,
+#bestSellerBox,
+#logoImage {
+  position: absolute;
+  display: none
+}
+
+#logoImage {
+  top: 30px;
+  left: 30px;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 50%;
+  z-index: 28;
+  border: 3px solid white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3)
+}
+
+#watermarkBox {
+  right: 20px;
+  bottom: 15px;
+  color: white;
+  font-size: 16px;
+  opacity: .75;
+  z-index: 20;
+  text-shadow: 1px 1px 4px black
+}
+
+#tagBox {
+  left: 40px;
+  top: 40px;
+  background: #fff;
+  color: #111827;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 18px;
+  z-index: 25;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25)
+}
+
+#saleBadge,
+#badgeBox {
+  top: 35px;
+  right: 35px;
+  background: #ef4444;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 20px;
+  z-index: 40;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3)
+}
+
+#badgeBox {
+  top: 25px;
+  left: 25px;
+  right: auto;
+  font-size: 18px;
+  padding: 12px 18px
+}
+
+#footerBox {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, .55);
+  color: white;
+  padding: 14px;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 40;
+  text-align: center
+}
+
+#qrBox {
+  right: 25px;
+  bottom: 25px;
+  width: 95px;
+  height: 95px;
+  background: white;
+  color: #111827;
+  z-index: 45;
+  border-radius: 12px;
+  padding: 8px;
+  font-size: 11px;
+  text-align: center;
+  font-weight: bold;
+  word-break: break-word;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25)
+}
+
+#qrBox::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 6px;
+  background: linear-gradient(90deg, #111 50%, transparent 50%), linear-gradient(#111 50%, transparent 50%);
+  background-size: 12px 12px;
+  border: 4px solid #111
+}
+
+#socialBox,
+#contactBox,
+#locationBox,
+#eventDateBox {
+  left: 25px;
+  background: rgba(0, 0, 0, .55);
+  color: white;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  z-index: 45;
+  font-weight: bold
+}
+
+#socialBox {
+  bottom: 105px
+}
+
+#contactBox {
+  bottom: 65px
+}
+
+#locationBox {
+  bottom: 25px
+}
+
+#eventDateBox {
+  top: 25px
+}
+
+#websiteBox,
+#emailBox,
+#hashtagBox {
+  left: 35px;
+  background: rgba(255, 255, 255, .85);
+  color: #111827;
+  padding: 9px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: bold;
+  z-index: 50
+}
+
+#websiteBox {
+  bottom: 35px
+}
+
+#emailBox {
+  bottom: 75px
+}
+
+#hashtagBox {
+  bottom: 115px
+}
+
+#headerBarBox {
+  left: 0;
+  right: 0;
+  top: 0;
+  background: rgba(124, 58, 237, .9);
+  color: white;
+  padding: 14px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 50;
+  letter-spacing: 2px
+}
+
+#leftPanelBox {
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: rgba(0, 0, 0, .55);
+  z-index: 3
+}
+
+#rightPanelBox {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: rgba(255, 255, 255, .25);
+  backdrop-filter: blur(5px);
+  z-index: 3
+}
+
+#centerHighlightBox {
+  left: 70px;
+  right: 70px;
+  top: 180px;
+  height: 250px;
+  background: rgba(0, 0, 0, .45);
+  border: 2px solid rgba(255, 255, 255, .6);
+  border-radius: 30px;
+  backdrop-filter: blur(7px);
+  z-index: 3
+}
+
+#decorBorderBox {
+  inset: 22px;
+  border: 4px solid white;
+  border-radius: 25px;
+  z-index: 4;
+  pointer-events: none
+}
+
+#transparentOverlayBox {
+  left: 45px;
+  right: 45px;
+  top: 180px;
+  height: 180px;
+  background: rgba(255, 255, 255, .18);
+  backdrop-filter: blur(6px);
+  border: 2px solid rgba(255, 255, 255, .5);
+  border-radius: 24px;
+  z-index: 4
+}
+
+#dividerBox {
+  left: 50%;
+  top: 330px;
+  width: 350px;
+  height: 4px;
+  background: white;
+  transform: translateX(-50%);
+  z-index: 55;
+  border-radius: 20px
+}
+
+#spotlightBox {
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 20%, rgba(0, 0, 0, .65) 70%)
+}
+
+#blurCardBox {
+  left: 70px;
+  right: 70px;
+  bottom: 55px;
+  height: 210px;
+  background: rgba(255, 255, 255, .16);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-radius: 28px;
+  z-index: 4
+}
+
+#topFadeBox {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 180px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .75), transparent);
+  z-index: 6;
+  pointer-events: none
+}
+
+#bottomFadeBox {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  background: linear-gradient(to top, rgba(0, 0, 0, .75), transparent);
+  z-index: 6;
+  pointer-events: none
+}
+
+#circleHighlightBox {
+  left: 70px;
+  top: 90px;
+  width: 180px;
+  height: 180px;
+  border: 6px solid white;
+  border-radius: 50%;
+  z-index: 7;
+  pointer-events: none;
+  box-shadow: 0 0 25px rgba(255, 255, 255, .8)
+}
+
+#nameLabelBox,
+#brandLabelBox,
+#timeLabelBox,
+#couponBox {
+  z-index: 55;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 6px black
+}
+
+#nameLabelBox {
+  left: 40px;
+  top: 150px;
+  font-size: 32px
+}
+
+#brandLabelBox {
+  left: 40px;
+  top: 40px;
+  font-size: 20px;
+  background: rgba(0, 0, 0, .45);
+  padding: 10px 18px;
+  border-radius: 30px
+}
+
+#timeLabelBox {
+  right: 40px;
+  top: 150px;
+  font-size: 22px;
+  background: rgba(255, 255, 255, .25);
+  padding: 10px 18px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px)
+}
+
+#couponBox {
+  right: 40px;
+  bottom: 120px;
+  font-size: 22px;
+  background: #facc15;
+  color: #111827;
+  text-shadow: none;
+  padding: 12px 20px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25)
+}
+
+#calloutBox {
+  top: 120px;
+  right: 35px;
+  background: white;
+  color: #111827;
+  padding: 14px 20px;
+  border-radius: 25px 25px 5px 25px;
+  font-weight: bold;
+  font-size: 18px;
+  z-index: 60;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+#arrowBox {
+  top: 220px;
+  right: 80px;
+  color: white;
+  font-size: 60px;
+  z-index: 60;
+  text-shadow: 2px 2px 8px black
+}
+
+#reviewBox {
+  left: 35px;
+  top: 110px;
+  width: 230px;
+  background: rgba(255, 255, 255, .92);
+  color: #111827;
+  padding: 16px;
+  border-radius: 18px;
+  z-index: 60;
+  font-weight: bold;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+#reviewBox::before {
+  content: "⭐⭐⭐⭐⭐";
+  display: block;
+  color: #facc15;
+  margin-bottom: 8px
+}
+
+#checklistBox {
+  left: 35px;
+  bottom: 160px;
+  background: rgba(0, 0, 0, .6);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 18px;
+  z-index: 60;
+  font-size: 16px;
+  line-height: 1.6
+}
+
+#beforeAfterBox {
+  top: 35px;
+  left: 35px;
+  background: #111827;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 12px;
+  z-index: 60;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px
+}
+
+#timerBox {
+  top: 35px;
+  right: 35px;
+  background: #ef4444;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 18px;
+  z-index: 60;
+  font-weight: bold;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+#profileCircleBox {
+  left: 35px;
+  top: 35px;
+  width: 95px;
+  height: 95px;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  color: white;
+  border-radius: 50%;
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 8px;
+  border: 4px solid white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+#speechBubbleBox {
+  right: 35px;
+  top: 180px;
+  background: white;
+  color: #111827;
+  padding: 16px 22px;
+  border-radius: 25px 25px 5px 25px;
+  font-weight: bold;
+  font-size: 18px;
+  z-index: 70;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .25)
+}
+
+#logoTextBox {
+  top: 28px;
+  left: 28px;
+  color: white;
+  font-weight: bold;
+  font-size: 24px;
+  z-index: 70;
+  text-shadow: 2px 2px 8px black;
+  letter-spacing: 1px
+}
+
+#posterLabelBox {
+  left: 50%;
+  top: 28px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, .9);
+  color: #111827;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 16px;
+  z-index: 70;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25)
+}
+
+#quoteBox {
+  left: 45px;
+  top: 170px;
+  width: 280px;
+  background: rgba(255, 255, 255, .9);
+  color: #111827;
+  padding: 18px;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 75;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .25)
+}
+
+#quoteBox::before {
+  content: "❝";
+  font-size: 38px;
+  color: #7c3aed;
+  display: block
+}
+
+#testimonialBox {
+  right: 35px;
+  bottom: 120px;
+  width: 260px;
+  background: rgba(0, 0, 0, .65);
+  color: white;
+  padding: 18px;
+  border-radius: 22px;
+  z-index: 75;
+  font-size: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .25)
+}
+
+#testimonialBox::before {
+  content: "⭐⭐⭐⭐⭐";
+  display: block;
+  color: #facc15;
+  margin-bottom: 8px
+}
+
+#countdownBadge {
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ef4444;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  z-index: 75;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .25)
+}
+
+#sponsoredLabel {
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, .85);
+  color: #111827;
+  padding: 7px 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 75
+}
+
+#featureTagsBox {
+  left: 35px;
+  bottom: 35px;
+  gap: 8px;
+  flex-wrap: wrap;
+  z-index: 75
+}
+
+.feature-tag {
+  background: rgba(255, 255, 255, .9);
+  color: #111827;
+  padding: 8px 13px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: bold
+}
+
+#decorDotsBox {
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .55) 3px, transparent 3px);
+  background-size: 45px 45px
+}
+
+#waveBottomBox {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  background: rgba(124, 58, 237, .8);
+  z-index: 5;
+  clip-path: ellipse(75% 55% at 50% 100%)
+}
+
+#diagonalOverlayBox {
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(0, 0, 0, .65) 0%, rgba(0, 0, 0, .15) 50%, transparent 50%)
+}
+
+#premiumStampBox {
+  right: 40px;
+  top: 150px;
+  width: 120px;
+  height: 120px;
+  border: 5px solid #facc15;
+  color: #facc15;
+  border-radius: 50%;
+  z-index: 75;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  transform: rotate(-15deg);
+  text-shadow: 1px 1px 4px black
+}
+
+#ratingBox {
+  left: 35px;
+  top: 35px;
+  background: rgba(0, 0, 0, .55);
+  color: #facc15;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 22px;
+  z-index: 50
+}
+
+#discountCircle {
+  right: 35px;
+  top: 90px;
+  width: 110px;
+  height: 110px;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: bold;
+  font-size: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .35)
+}
+
+#priceBox {
+  left: 35px;
+  bottom: 95px;
+  background: white;
+  color: #111827;
+  padding: 12px 20px;
+  border-radius: 16px;
+  font-size: 24px;
+  font-weight: bold;
+  z-index: 50;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+#ctaButtonBox {
+  right: 35px;
+  bottom: 35px;
+  background: #7c3aed;
+  color: white;
+  padding: 14px 26px;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 50;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+#productFrameBox {
+  right: 55px;
+  top: 140px;
+  width: 230px;
+  height: 230px;
+  background: rgba(255, 255, 255, .22);
+  border: 3px solid rgba(255, 255, 255, .75);
+  border-radius: 30px;
+  backdrop-filter: blur(8px);
+  z-index: 8;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .25)
+}
+
+#productNameBox {
+  left: 45px;
+  top: 120px;
+  color: white;
+  font-size: 34px;
+  font-weight: 900;
+  z-index: 80;
+  text-shadow: 2px 2px 8px black
+}
+
+#oldPriceBox {
+  left: 45px;
+  bottom: 150px;
+  color: #e5e7eb;
+  font-size: 24px;
+  font-weight: bold;
+  z-index: 80;
+  text-decoration: line-through;
+  text-shadow: 2px 2px 6px black
+}
+
+#newPriceBox {
+  left: 45px;
+  bottom: 105px;
+  color: #facc15;
+  font-size: 38px;
+  font-weight: 900;
+  z-index: 80;
+  text-shadow: 2px 2px 8px black
+}
+
+#freeDeliveryBox {
+  right: 45px;
+  bottom: 45px;
+  background: #16a34a;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  z-index: 80;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+#bestSellerBox {
+  left: 45px;
+  top: 45px;
+  background: #facc15;
+  color: #111827;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: 900;
+  z-index: 80;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .25)
+}
+
+/* ANIMATIONS */
+.fade-animation {
+  animation: fadeIn 1s ease-in-out
+}
+
+.zoom-animation {
+  animation: zoomIn .8s ease-in-out
+}
+
+.slide-animation {
+  animation: slideUp .8s ease-in-out
+}
+
+.bounce-animation {
+  animation: bounceText .9s ease-in-out
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0
+  }
+
+  to {
+    opacity: 1
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(.6);
+    opacity: 0
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(60px);
+    opacity: 0
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1
+  }
+}
+
+@keyframes bounceText {
+  0% {
+    transform: scale(.8)
+  }
+
+  50% {
+    transform: scale(1.12)
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
+
+@keyframes panelOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.96)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1)
+  }
+}
+
+@keyframes galleryHeaderIn {
+  from {
+    opacity: 0;
+    transform: translateY(-25px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+.light-editor .editor-sidebar {
+  background: #fff !important;
+  color: #111827 !important
+}
+
+.light-editor .editor-sidebar h2 {
+  color: #6d28d9 !important;
+  background: white !important
+}
+
+.light-editor .accordion-btn {
+  background: #ede9fe !important;
+  color: #111827 !important
+}
+
+.light-editor .accordion-btn.active {
+  background: #7c3aed !important;
+  color: white !important
+}
+
+.light-editor .accordion-panel {
+  background: #f8fafc !important;
+  border: 1px solid #ddd !important
+}
+
+.light-editor .accordion-panel label {
+  color: #111827 !important
+}
+
+.final-preview-mode .editor-sidebar,
+.final-preview-mode .editor-top {
+  display: none
+}
+
+.final-preview-mode .editor-preview {
+  width: 100%;
+  padding: 30px
+}
+
+.final-preview-mode .design-canvas {
+  margin: auto
+}
+
+@media print {
+  body * {
+    visibility: hidden
+  }
+
+  .design-canvas,
+  .design-canvas * {
+    visibility: visible
+  }
+
+  .design-canvas {
+    position: absolute;
+    left: 0;
+    top: 0
+  }
+}
+
+/* RESPONSIVE */
+@media(max-width:1400px) {
+
+  .category-grid,
+  .template-grid,
+  .saved-grid {
+    grid-template-columns: repeat(3, minmax(230px, 1fr))
+  }
+
+  .editor-page {
+    grid-template-columns: 330px 1fr
+  }
+}
+
+@media(max-width:1050px) {
+  .editor-page {
+    height: auto;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    overflow-y: auto
+  }
+
+  .editor-sidebar {
+    height: auto;
+    max-height: none;
+    position: relative;
+    top: 0
+  }
+
+  .editor-preview {
+    height: auto;
+    min-height: 700px;
+    overflow: visible
+  }
+
+  .design-canvas {
+    width: min(620px, 100%);
+    height: 620px
+  }
+}
+
+@media(max-width:900px) {
+
+  .top-nav,
+  .navbar,
+  .dashboard-nav,
+  header {
+    padding: 18px 24px
+  }
+
+  .dashboard,
+  .dashboard-page,
+  .main-dashboard,
+  .category-section {
+    padding: 50px 24px
+  }
+
+  .dashboard h1,
+  .dashboard-page h1,
+  .main-dashboard h1,
+  .category-section h1,
+  .dashboard-hero h1 {
+    font-size: 46px;
+    letter-spacing: -1px
+  }
+
+  .dashboard p,
+  .dashboard-page p,
+  .main-dashboard p,
+  .category-section p,
+  .dashboard-hero p {
+    font-size: 18px
+  }
+
+  .category-grid,
+  .template-grid,
+  .saved-grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 24px
+  }
+
+  .category-card {
+    height: 240px
+  }
+
+  .category-card h2 {
+    font-size: 26px
+  }
+
+  .gallery-page,
+  .saved-page {
+    padding: 35px 24px
+  }
+
+  .gallery-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+    padding: 30px 24px
+  }
+
+  .gallery-header h1 {
+    font-size: 44px
+  }
+
+  .template-preview {
+    height: 330px
+  }
+
+  .tool-row {
+    grid-template-columns: 1fr
+  }
+}
+
+@media(max-width:600px) {
+  .auth-page {
+    padding: 18px
+  }
+
+  .auth-card {
+    width: 100%;
+    padding: 26px 22px;
+    border-radius: 22px
+  }
+
+  .auth-card h1 {
+    font-size: 34px
+  }
+
+  .tabs {
+    grid-template-columns: 1fr
+  }
+
+  .top-nav,
+  .navbar,
+  .dashboard-nav,
+  header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+    text-align: center
+  }
+
+  .top-nav h2,
+  .navbar h1,
+  .dashboard-nav h1,
+  header h1 {
+    font-size: 30px
+  }
+
+  .nav-actions,
+  .nav-buttons {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px
+  }
+
+  .top-nav button,
+  .navbar button,
+  .dashboard-nav button,
+  header button {
+    width: 100%;
+    padding: 13px
+  }
+
+  .dashboard,
+  .dashboard-page,
+  .main-dashboard,
+  .category-section {
+    padding: 38px 18px
+  }
+
+  .dashboard-hero {
+    margin-bottom: 34px
+  }
+
+  .dashboard h1,
+  .dashboard-page h1,
+  .main-dashboard h1,
+  .category-section h1,
+  .dashboard-hero h1 {
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -.8px
+  }
+
+  .dashboard p,
+  .dashboard-page p,
+  .main-dashboard p,
+  .category-section p,
+  .dashboard-hero p {
+    font-size: 16px;
+    margin-bottom: 28px
+  }
+
+  .category-grid,
+  .template-grid,
+  .saved-grid {
+    grid-template-columns: 1fr;
+    gap: 22px
+  }
+
+  .category-card {
+    height: 220px;
+    border-radius: 26px
+  }
+
+  .category-card>div,
+  .category-card div:first-child,
+  .category-card .icon {
+    width: 78px;
+    height: 78px;
+    min-width: 78px;
+    min-height: 78px;
+    font-size: 40px;
+    border-radius: 22px
+  }
+
+  .category-card h2 {
+    font-size: 24px
+  }
+
+  .gallery-page,
+  .saved-page {
+    padding: 26px 16px
+  }
+
+  .gallery-header {
+    padding: 26px 18px;
+    border-radius: 26px
+  }
+
+  .gallery-header h1 {
+    font-size: 34px;
+    letter-spacing: -1px
+  }
+
+  .gallery-header p {
+    font-size: 16px
+  }
+
+  .gallery-header button {
+    width: 100%;
+    padding: 14px
+  }
+
+  .template-card-img,
+  .saved-card {
+    border-radius: 26px;
+    padding: 14px
+  }
+
+  .template-preview {
+    height: 300px;
+    border-radius: 20px
+  }
+
+  .editor-page {
+    padding: 12px;
+    gap: 14px
+  }
+
+  .editor-sidebar {
+    padding: 16px;
+    border-radius: 18px
+  }
+
+  .editor-sidebar h2 {
+    font-size: 26px
+  }
+
+  .accordion-btn {
+    min-height: 50px;
+    font-size: 14px
+  }
+
+  .editor-preview {
+    padding: 14px;
+    border-radius: 18px
+  }
+
+  .editor-top h1 {
+    font-size: 26px
+  }
+
+  .editor-top p {
+    font-size: 14px
+  }
+
+  .design-canvas {
+    width: 100%;
+    height: 520px;
+    min-height: 520px;
+    border-radius: 16px
+  }
+
+  .design-canvas.square {
+    width: 100%;
+    height: 520px
+  }
+
+  .design-canvas.story {
+    width: min(360px, 100%);
+    height: 620px
+  }
+
+  .design-canvas.banner {
+    width: 100%;
+    height: 260px
+  }
+
+  .text-layer {
+    left: 22px;
+    right: 22px;
+    bottom: 32px
+  }
+
+  .text-layer h1 {
+    font-size: 30px
+  }
+
+  .text-layer p {
+    font-size: 17px
+  }
+
+  #stickerBox,
+  #duplicateStickerBox {
+    font-size: 48px
+  }
+
+  #extraImage {
+    width: 90px;
+    height: 90px
+  }
+}
+
+@media(max-width:380px) {
+
+  .dashboard h1,
+  .dashboard-page h1,
+  .main-dashboard h1,
+  .category-section h1,
+  .dashboard-hero h1 {
+    font-size: 31px
+  }
+
+  .category-card {
+    height: 200px
+  }
+
+  .template-preview {
+    height: 260px
+  }
+
+  .design-canvas {
+    height: 470px;
+    min-height: 470px
+  }
+
+  .design-canvas.story {
+    height: 560px
+  }
+
+  .text-layer h1 {
+    font-size: 28px
+  }
+
+  .text-layer p {
+    font-size: 16px
+  }
+}
+/* =====================================================
+   EMERGENCY FINAL EDITOR FIX
+   Paste this at VERY END of style.css
+===================================================== */
+
+/* TEST: agar yeh text screen ke top-left par aaye to CSS apply ho rahi hai */
+body::before {
+  content: "NEW CSS LOADED";
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  background: red;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 999999;
+}
+
+/* Main editor layout */
+.editor-page {
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: 360px 1fr !important;
+  gap: 20px !important;
+  padding: 18px !important;
+  background: #eef2ff !important;
+  overflow: hidden !important;
+}
+
+/* Sidebar */
+.editor-sidebar {
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border-radius: 22px !important;
+  background: #111827 !important;
+  color: white !important;
+  
+  overflow-y: auto !important;
+  position: relative !important;
+  top: 0 !important;
+}
+
+/* Sidebar heading */
+.editor-sidebar h2 {
+  font-size: 34px !important;
+  line-height: 1 !important;
+  color: #a78bfa !important;
+  background: #111827 !important;
+  padding: 12px 0 18px !important;
+  margin: 0 0 16px !important;
+  position: sticky !important;
+  top: -18px !important;
+  z-index: 1000 !important;
+}
+
+/* Accordion buttons force dark Canva style */
+.editor-sidebar .accordion-btn,
+.accordion-btn {
+  width: 100% !important;
+  min-height: 56px !important;
+  margin: 8px 0 !important;
+  padding: 14px 16px !important;
+  border-radius: 15px !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  background: #1f2937 !important;
+  color: white !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-shadow: none !important;
+}
+
+.editor-sidebar .accordion-btn:hover,
+.editor-sidebar .accordion-btn.active,
+.accordion-btn:hover,
+.accordion-btn.active {
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+}
+
+/* Panel */
+.editor-sidebar .accordion-panel,
+.accordion-panel {
+  display: none !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  border-radius: 16px !important;
+  padding: 15px !important;
+  margin-bottom: 12px !important;
+}
+
+.editor-sidebar .accordion-panel.active,
+.accordion-panel.active {
+  display: block !important;
+}
+
+/* Form fields */
+.editor-sidebar label,
+.accordion-panel label {
+  color: #e5e7eb !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  margin-top: 12px !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+
+.editor-sidebar input,
+.editor-sidebar textarea,
+.editor-sidebar select,
+.accordion-panel input,
+.accordion-panel textarea,
+.accordion-panel select {
+  width: 100% !important;
+  padding: 11px 12px !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 12px !important;
+  background: #f8fafc !important;
+  color: #111827 !important;
+  font-size: 14px !important;
+  margin-bottom: 8px !important;
+}
+
+.editor-sidebar button,
+.accordion-panel button {
+  width: 100% !important;
+  padding: 11px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: #7c3aed !important;
+  color: white !important;
+  font-weight: 800 !important;
+}
+
+/* Button rows */
+.tool-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+
+.tool-row button {
+  width: 100% !important;
+}
+
+/* Right side preview */
+.editor-preview {
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  padding: 18px !important;
+  border-radius: 22px !important;
+  background: #f8fafc !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+/* Editor title compact */
+.editor-top {
+  width: 100% !important;
+  text-align: center !important;
+  margin: 0 0 14px !important;
+  flex-shrink: 0 !important;
+}
+
+.editor-top h1 {
+  font-size: 34px !important;
+  line-height: 1.1 !important;
+  color: #111827 !important;
+  font-weight: 900 !important;
+  margin: 0 0 6px !important;
+}
+
+.editor-top p {
+  font-size: 16px !important;
+  color: #64748b !important;
+  margin: 0 !important;
+}
+
+/* Canvas */
+.design-canvas {
+  width: min(560px, 100%) !important;
+  height: calc(100vh - 135px) !important;
+  max-height: 680px !important;
+  min-height: 420px !important;
+  margin: 0 auto !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  background: white !important;
+  box-shadow:
+    0 22px 55px rgba(15, 23, 42, 0.25),
+    0 0 0 8px rgba(255,255,255,0.9) !important;
+}
+
+/* Image */
+#templateImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+/* Text on image */
+.text-layer {
+  left: 40px !important;
+  right: 40px !important;
+  bottom: 50px !important;
+  z-index: 20 !important;
+}
+
+.text-layer h1 {
+  font-size: clamp(32px, 4vw, 54px) !important;
+  line-height: 1.05 !important;
+}
+
+.text-layer p {
+  font-size: clamp(17px, 2vw, 24px) !important;
+}
+
+/* Tablet + mobile: image first, tools second */
+@media (max-width: 1050px) {
+  .editor-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    padding: 14px !important;
+  }
+
+  .editor-preview {
+    order: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar {
+    order: 2 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas {
+    width: min(620px, 100%) !important;
+    height: 620px !important;
+    max-height: none !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .editor-page {
+    padding: 10px !important;
+    gap: 14px !important;
+  }
+
+  .editor-preview {
+    padding: 12px !important;
+    border-radius: 18px !important;
+  }
+
+  .editor-top h1 {
+    font-size: 26px !important;
+  }
+
+  .editor-top p {
+    font-size: 14px !important;
+  }
+
+  .design-canvas {
+    width: 100% !important;
+    height: 520px !important;
+    min-height: 520px !important;
+    border-radius: 16px !important;
+  }
+
+  .editor-sidebar {
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .editor-sidebar h2 {
+    font-size: 26px !important;
+  }
+
+  .tool-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .text-layer {
+    left: 22px !important;
+    right: 22px !important;
+    bottom: 32px !important;
+  }
+
+  .text-layer h1 {
+    font-size: 30px !important;
+  }
+
+  .text-layer p {
+    font-size: 17px !important;
+  }
+}
+/* =====================================================
+   FINAL FIX: KEEP TOOLS LEFT + IMAGE RIGHT
+   Paste at VERY END of style.css
+===================================================== */
+
+/* remove testing label */
+body::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Always side-by-side on laptop/desktop */
+.editor-page {
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: 360px minmax(0, 1fr) !important;
+  gap: 20px !important;
+  padding: 18px !important;
+  background: #eef2ff !important;
+  overflow: hidden !important;
+}
+
+.editor-sidebar {
+  order: unset !important;
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  top: 0 !important;
+}
+
+.editor-preview {
+  order: unset !important;
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow: hidden !important;
+}
+
+/* canvas fit nicely */
+.design-canvas {
+  width: min(560px, 100%) !important;
+  height: calc(100vh - 135px) !important;
+  max-height: 680px !important;
+  min-height: 420px !important;
+}
+
+/* Only very small mobile screens stack */
+@media (max-width: 700px) {
+  .editor-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    padding: 10px !important;
+  }
+
+  .editor-preview {
+    order: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar {
+    order: 2 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas {
+    width: 100% !important;
+    height: 520px !important;
+    min-height: 520px !important;
+  }
+}
+/* =====================================================
+   FORCE EDITOR SIDE BY SIDE ON DESKTOP/LAPTOP
+   Paste at VERY END of style.css
+===================================================== */
+
+body::before {
+  display: none !important;
+  content: none !important;
+}
+
+.editor-page {
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: 360px minmax(0, 1fr) !important;
+  gap: 20px !important;
+  padding: 18px !important;
+  background: #eef2ff !important;
+  overflow: hidden !important;
+}
+
+.editor-sidebar {
+  order: unset !important;
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  margin: 0 !important;
+  overflow-y: auto !important;
+  position: relative !important;
+  top: 0 !important;
+}
+
+.editor-preview {
+  order: unset !important;
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow: hidden !important;
+}
+
+.design-canvas {
+  width: min(560px, 100%) !important;
+  height: calc(100vh - 135px) !important;
+  max-height: 680px !important;
+  min-height: 420px !important;
+}
+
+/* Only mobile screens will stack */
+@media (max-width: 650px) {
+  .editor-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    padding: 10px !important;
+  }
+
+  .editor-preview {
+    order: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar {
+    order: 2 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .design-canvas {
+    width: 100% !important;
+    height: 520px !important;
+    min-height: 520px !important;
+  }
+}
+/* =====================================================
+   BETTER TEMPLATE IMAGE FIT
+   Paste at VERY END of style.css
+===================================================== */
+
+.design-canvas {
+  width: 520px !important;
+  height: 650px !important;
+  background: #ffffff !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-shadow:
+    0 25px 60px rgba(15, 23, 42, 0.25),
+    0 0 0 10px rgba(255, 255, 255, 0.9) !important;
+}
+
+#templateImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+}
+
+/* Text ko thora clean karo */
+.text-layer {
+  left: 35px !important;
+  right: 35px !important;
+  bottom: 55px !important;
+  text-align: center !important;
+}
+
+.text-layer h1 {
+  font-size: 42px !important;
+  line-height: 1.05 !important;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.55) !important;
+}
+
+.text-layer p {
+  font-size: 20px !important;
+  text-shadow: 0 4px 14px rgba(0,0,0,0.55) !important;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .design-canvas {
+    width: 100% !important;
+    height: 540px !important;
+  }
+}/* =====================================================
+   FULL IMAGE SPACE FIX
+   Image canvas ko full cover karegi
+===================================================== */
+
+.design-canvas {
+  width: 520px !important;
+  height: 650px !important;
+  background: white !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 25px 60px rgba(15, 23, 42, 0.25),
+    0 0 0 8px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Image ko full canvas fill karwao */
+#templateImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  transform: scale(1.18) !important;
+  transform-origin: center center !important;
+}
+
+/* Text ko image ke andar properly rakho */
+.text-layer {
+  left: 30px !important;
+  right: 30px !important;
+  bottom: 55px !important;
+  text-align: center !important;
+}
+
+.text-layer h1 {
+  font-size: 42px !important;
+  line-height: 1.05 !important;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.65) !important;
+}
+
+.text-layer p {
+  font-size: 20px !important;
+  text-shadow: 0 4px 14px rgba(0,0,0,0.65) !important;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .design-canvas {
+    width: 100% !important;
+    height: 560px !important;
+  }
+
+  #templateImage {
+    transform: scale(1.15) !important;
+  }
+}
+/* =====================================================
+   FIX: SHOW FULL TEMPLATE IMAGE PERFECTLY
+   Paste at VERY END of style.css
+===================================================== */
+
+/* Editor side by side */
+.editor-page {
+  width: 100vw !important;
+  height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: 360px 1fr !important;
+  gap: 20px !important;
+  padding: 18px !important;
+  background: #eef2ff !important;
+  overflow: hidden !important;
+}
+
+/* Tools left */
+.editor-sidebar {
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+}
+
+/* Preview right */
+.editor-preview {
+  width: 100% !important;
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+/* Make title smaller so image gets more space */
+.editor-top {
+  margin-bottom: 12px !important;
+}
+
+.editor-top h1 {
+  font-size: 34px !important;
+  margin-bottom: 5px !important;
+}
+
+.editor-top p {
+  font-size: 16px !important;
+  margin: 0 !important;
+}
+
+/* Portrait canvas for full flyer/poster image */
+.design-canvas {
+  width: 430px !important;
+  height: calc(100vh - 135px) !important;
+  max-height: 720px !important;
+  min-height: 560px !important;
+
+  margin: 0 auto !important;
+  background: #ffffff !important;
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  position: relative !important;
+
+  box-shadow:
+    0 25px 60px rgba(15, 23, 42, 0.25),
+    0 0 0 8px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* IMPORTANT: Full image show hogi, crop nahi hogi */
+#templateImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  background: white !important;
+  transform: none !important;
+}
+
+/* Text ko bottom par clean rakho */
+.text-layer {
+  left: 30px !important;
+  right: 30px !important;
+  bottom: 45px !important;
+  text-align: center !important;
+  z-index: 20 !important;
+}
+
+.text-layer h1 {
+  font-size: 38px !important;
+  line-height: 1.05 !important;
+  text-shadow: 0 5px 16px rgba(0,0,0,0.55) !important;
+}
+
+.text-layer p {
+  font-size: 19px !important;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.55) !important;
+}
+
+/* If any JS adds square/story/banner class, still keep full image */
+.design-canvas.square,
+.design-canvas.story,
+.design-canvas.banner {
+  width: 430px !important;
+  height: calc(100vh - 135px) !important;
+  max-height: 720px !important;
+  min-height: 560px !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .editor-page {
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  .editor-preview {
+    order: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar {
+    order: 2 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .design-canvas,
+  .design-canvas.square,
+  .design-canvas.story,
+  .design-canvas.banner {
+    width: 100% !important;
+    height: 620px !important;
+    min-height: 620px !important;
+  }
+}
+/* =====================================================
+   FINAL FULL IMAGE FIT - NO CROP
+===================================================== */
+
+.design-canvas {
+  background: #ffffff !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+  position: relative !important;
+  box-shadow:
+    0 25px 60px rgba(15, 23, 42, 0.25),
+    0 0 0 8px rgba(255, 255, 255, 0.9) !important;
+}
+
+#templateImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  background: white !important;
+  transform: none !important;
+}
+/* =====================================================
+   REAL FULL IMAGE FIX - NO CROP / NO CUT
+   Paste at VERY END of style.css
+===================================================== */
+
+.editor-page {
+  width: 100vw !important;
+  height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: 360px minmax(0, 1fr) !important;
+  gap: 20px !important;
+  padding: 18px !important;
+  overflow: hidden !important;
+}
+
+.editor-sidebar {
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow-y: auto !important;
+}
+
+.editor-preview {
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.editor-top {
+  flex-shrink: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+.editor-top h1 {
+  font-size: 34px !important;
+  margin-bottom: 4px !important;
+}
+
+.editor-top p {
+  font-size: 16px !important;
+  margin: 0 !important;
+}
+
+/* JS will set exact width and height */
+.design-canvas {
+  width: 430px !important;
+  height: 620px !important;
+  max-width: 100% !important;
+  max-height: calc(100vh - 140px) !important;
+  background: white !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+  position: relative !important;
+  box-shadow:
+    0 25px 60px rgba(15, 23, 42, 0.25),
+    0 0 0 8px rgba(255,255,255,0.9) !important;
+}
+
+/* Most important */
+#templateImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  background: white !important;
+  transform: none !important;
+}
+
+/* If old classes are applied, don't let them break ratio */
+.design-canvas.square,
+.design-canvas.story,
+.design-canvas.banner {
+  max-width: 100% !important;
+  max-height: calc(100vh - 140px) !important;
+}
+
+/* Mobile only */
+@media (max-width: 700px) {
+  .editor-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  .editor-preview {
+    order: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar {
+    order: 2 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .design-canvas {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 520px !important;
+  }
+}
+/* =====================================================
+   LARGE SCREEN PERFECT CANVAS FIT
+   Paste at VERY END of style.css
+===================================================== */
+
+@media (min-width: 701px) {
+  .editor-page {
+    width: 100vw !important;
+    height: 100vh !important;
+    display: grid !important;
+    grid-template-columns: 390px minmax(0, 1fr) !important;
+    gap: 22px !important;
+    padding: 18px !important;
+    overflow: hidden !important;
+  }
+
+  .editor-sidebar {
+    width: 100% !important;
+    height: calc(100vh - 36px) !important;
+    max-height: calc(100vh - 36px) !important;
+    overflow-y: auto !important;
+  }
+
+  .editor-preview {
+    width: 100% !important;
+    height: calc(100vh - 36px) !important;
+    max-height: calc(100vh - 36px) !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  .editor-top {
+    flex-shrink: 0 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .editor-top h1 {
+    font-size: 34px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .editor-top p {
+    font-size: 16px !important;
+    margin: 0 !important;
+  }
+
+  .design-canvas {
+    width: auto !important;
+    height: calc(100vh - 135px) !important;
+    aspect-ratio: 9 / 14 !important;
+    max-height: 720px !important;
+    max-width: 95% !important;
+    min-height: 520px !important;
+    background: white !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+    position: relative !important;
+    box-shadow:
+      0 25px 60px rgba(15, 23, 42, 0.25),
+      0 0 0 8px rgba(255,255,255,0.9) !important;
+  }
+
+  #templateImage {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    display: block !important;
+    background: white !important;
+  }
+}
+
+/* mobile/tablet same as your good output */
+@media (max-width: 700px) {
+  .editor-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  .editor-preview {
+    order: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar {
+    order: 2 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .design-canvas {
+    width: 100% !important;
+    height: 620px !important;
+    min-height: 620px !important;
+  }
+
+  #templateImage {
+    object-fit: contain !important;
+    transform: none !important;
+  }
+}
+/* =====================================================
+   SHOW COMPLETE IMAGE INSIDE EDITOR - NO CROP
+   Paste at VERY END of style.css
+===================================================== */
+
+.editor-page {
+  width: 100vw !important;
+  height: 100vh !important;
+  display: grid !important;
+  grid-template-columns: 360px minmax(0, 1fr) !important;
+  gap: 20px !important;
+  padding: 18px !important;
+  overflow: hidden !important;
+  background: #eef2ff !important;
+}
+
+.editor-sidebar {
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow-y: auto !important;
+}
+
+.editor-preview {
+  height: calc(100vh - 36px) !important;
+  max-height: calc(100vh - 36px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+.editor-top {
+  flex-shrink: 0 !important;
+  margin-bottom: 10px !important;
+}
+
+.editor-top h1 {
+  font-size: 32px !important;
+  line-height: 1 !important;
+  margin: 0 0 5px !important;
+}
+
+.editor-top p {
+  font-size: 15px !important;
+  margin: 0 !important;
+}
+
+/* Canvas will fit inside available screen */
+.design-canvas {
+  width: auto !important;
+  height: calc(100vh - 145px) !important;
+  max-height: 650px !important;
+  aspect-ratio: 9 / 14 !important;
+  max-width: 95% !important;
+  min-height: 0 !important;
+
+  background: white !important;
+  overflow: hidden !important;
+  border-radius: 22px !important;
+  position: relative !important;
+
+  box-shadow:
+    0 22px 55px rgba(15, 23, 42, 0.22),
+    0 0 0 8px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Full image, no crop */
+#templateImage {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  display: block !important;
+  background: white !important;
+}
+
+/* Text lower and clean */
+.text-layer {
+  left: 28px !important;
+  right: 28px !important;
+  bottom: 35px !important;
+}
+
+.text-layer h1 {
+  font-size: 34px !important;
+}
+
+.text-layer p {
+  font-size: 17px !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .editor-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow-y: auto !important;
+  }
+
+  .editor-preview {
+    order: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .editor-sidebar {
+    order: 2 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .design-canvas {
+    width: 100% !important;
+    height: 620px !important;
+    aspect-ratio: auto !important;
+  }
+}
+/* =====================================================
+   SIDEBAR ACCORDION FINAL FIX
+===================================================== */
+
+.editor-sidebar .accordion-btn {
+  width: 100% !important;
+  min-height: 62px !important;
+  margin: 10px 0 !important;
+  padding: 16px 18px !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 18px !important;
+  background: #1f2937 !important;
+  color: white !important;
+  font-size: 17px !important;
+  font-weight: 900 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.editor-sidebar .accordion-btn span {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.editor-sidebar .accordion-btn b {
+  font-size: 22px !important;
+  font-weight: 900 !important;
+}
+
+.editor-sidebar .accordion-btn.active {
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  box-shadow: 0 16px 35px rgba(124,58,237,0.32) !important;
+}
+
+.editor-sidebar .accordion-panel {
+  display: none !important;
+  padding: 18px !important;
+  margin: 0 0 14px !important;
+  border-radius: 20px !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+.editor-sidebar .accordion-panel.active {
+  display: block !important;
+}
+
+.editor-sidebar .accordion-panel label {
+  color: #e5e7eb !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  margin-top: 14px !important;
+  margin-bottom: 7px !important;
+  display: block !important;
+}
+
+.editor-sidebar .accordion-panel input,
+.editor-sidebar .accordion-panel textarea,
+.editor-sidebar .accordion-panel select {
+  width: 100% !important;
+  padding: 13px 14px !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 14px !important;
+  background: #f8fafc !important;
+  color: #111827 !important;
+  font-size: 15px !important;
+  margin-bottom: 9px !important;
+}
+
+.editor-sidebar .accordion-panel button {
+  width: 100% !important;
+  padding: 13px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  color: white !important;
+  font-weight: 900 !important;
+  margin-top: 8px !important;
+}
+
+.tool-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+}
+
+.tool-row button {
+  width: 100% !important;
+}
+
+@media (max-width: 700px) {
+  .tool-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* =====================================================
+   CONTENT REPLACE + EXTRA IMAGE CROP TOOLS
+===================================================== */
+
+#contentCoverBox {
+  position: absolute;
+  left: 80px;
+  top: 350px;
+  width: 300px;
+  height: 120px;
+  background: white;
+  opacity: 0.9;
+  border-radius: 12px;
+  z-index: 18;
+  display: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+#extraImage {
+  object-fit: cover;
+  object-position: center center;
+  transform-origin: center center;
+}
+/* =====================================================
+   COVER BOX FINAL FIX
+===================================================== */
+
+#contentCoverBox {
+  position: absolute !important;
+  left: 80px !important;
+  top: 330px !important;
+  width: 300px !important;
+  height: 120px !important;
+  background: #ffffff !important;
+  opacity: 1 !important;
+  border-radius: 12px !important;
+  z-index: 25 !important;
+  display: none;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12) !important;
+}
+
+.text-layer {
+  z-index: 40 !important;
+}
+/* =====================================================
+   FINAL FONT COLOR FIX
+   Paste at VERY END of style.css
+===================================================== */
+
+.design-canvas {
+  --title-color: #ffffff;
+  --desc-color: #ffffff;
+}
+
+#posterTitle {
+  color: var(--title-color) !important;
+  -webkit-text-fill-color: var(--title-color) !important;
+}
+
+#posterDesc {
+  color: var(--desc-color) !important;
+  -webkit-text-fill-color: var(--desc-color) !important;
+}
+
+/* =====================================================
+   FREE MOVE TEXT ANYWHERE ON CANVAS
+===================================================== */
+
+.text-layer {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+
+  width: 320px !important;
+  transform: translate(-50%, -50%) !important;
+
+  cursor: move !important;
+  user-select: none !important;
+  z-index: 100 !important;
+
+  text-align: center !important;
+  padding: 10px !important;
+  background: transparent !important;
+  border: 2px dashed transparent !important;
+}
+
+.text-layer:hover {
+  border: 2px dashed rgba(124, 58, 237, 0.7) !important;
+}
+
+.text-layer h1 {
+  margin: 0 0 6px !important;
+  font-size: 36px !important;
+}
+
+.text-layer p {
+  margin: 0 !important;
+  font-size: 18px !important;
+}
+/* =====================================================
+   WORD STYLE TEXT MOVE BUTTONS
+===================================================== */
+
+.move-text-box {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 8px !important;
+  margin: 10px 0 16px !important;
+}
+
+.move-text-box button {
+  width: 100% !important;
+  padding: 12px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  color: white !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+}
+
+.move-text-box button:hover {
+  transform: scale(1.05) !important;
+}
+
+.text-layer {
+  cursor: move !important;
+}
+/* =====================================================
+   TEXT MOVE FINAL FIX
+===================================================== */
+
+#textLayer {
+  position: absolute !important;
+  left: 50% !important;
+  top: 62% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: 320px !important;
+  z-index: 999 !important;
+  cursor: move !important;
+  user-select: none !important;
+}
+
+#textLayer.is-moving {
+  transform: none !important;
+}
+
+.move-text-box {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 8px !important;
+  margin: 10px 0 16px !important;
+}
+
+.move-text-box button {
+  width: 100% !important;
+  padding: 12px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  color: white !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+}
+/* =====================================================
+   TEXT MOVE LEFT RIGHT CENTER FINAL FIX
+===================================================== */
+
+#textLayer {
+  position: absolute !important;
+  left: 50px !important;
+  top: 380px !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+
+  width: auto !important;
+  min-width: 160px !important;
+  max-width: 320px !important;
+
+  display: inline-block !important;
+  padding: 10px 14px !important;
+
+  z-index: 999 !important;
+  cursor: move !important;
+  user-select: none !important;
+  text-align: center !important;
+}
+
+#textLayer h1,
+#textLayer p {
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+}
+
+.move-text-box {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 8px !important;
+  margin: 10px 0 16px !important;
+}
+
+.move-text-box button {
+  width: 100% !important;
+  padding: 12px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  color: white !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+}

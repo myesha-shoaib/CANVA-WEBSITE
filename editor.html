@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DesignHub - Editor</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div class="editor-page">
+
+        <!-- LEFT SIDEBAR TOOLS -->
+        <div class="editor-sidebar">
+            <hr>
+
+            <h2>Design Tools</h2>
+            <input type="text" id="toolSearch" placeholder="Search tools..." class="tool-search">
+
+            <div class="quick-preset-buttons">
+                <button onclick="applyBirthdayPreset()">Birthday Style</button>
+                <button onclick="applyBusinessPreset()">Business Style</button>
+                <button onclick="applySalePreset()">Sale Style</button>
+            </div>
+
+            <!-- TEXT BASIC TOOLS -->
+            <label>Title Text</label>
+            <input type="text" id="titleInput" placeholder="Enter title">
+
+            <label>Description</label>
+            <textarea id="descInput" placeholder="Enter description"></textarea>
+            <label>Move Text Position</label>
+            <div class="move-text-box">
+                <button type="button" onclick="moveSelectedText('up')">↑</button>
+                <button type="button" onclick="moveSelectedText('left')">←</button>
+                <button type="button" onclick="moveSelectedText('center')">Center</button>
+                <button type="button" onclick="moveSelectedText('right')">→</button>
+                <button type="button" onclick="moveSelectedText('down')">↓</button>
+            </div>
+
+            <label>Move Speed</label>
+            <input type="range" id="moveSpeed" min="1" max="40" value="10">
+
+            <label>Cover Old Text / Content</label>
+            <input type="color" id="coverColor" value="#ffffff">
+
+            <label>Cover Opacity</label>
+            <input type="range" id="coverOpacity" min="0" max="100" value="90">
+
+            <label>Cover Width</label>
+            <input type="range" id="coverWidth" min="50" max="600" value="300">
+
+            <label>Cover Height</label>
+            <input type="range" id="coverHeight" min="30" max="400" value="120">
+
+            <label>Cover X Position</label>
+            <input type="range" id="coverX" min="0" max="600" value="80">
+
+            <label>Cover Y Position</label>
+            <input type="range" id="coverY" min="0" max="600" value="350">
+
+            <label>Cover Roundness</label>
+            <input type="range" id="coverRadius" min="0" max="80" value="12">
+
+            <div class="tool-row">
+                <button onclick="showContentCover()">Show Cover</button>
+                <button onclick="hideContentCover()">Hide Cover</button>
+            </div>
+
+            <label>Text Color</label>
+            <input type="color" id="textColor" value="#ffffff">
+
+            <label>Font Size</label>
+            <input type="range" id="fontSize" min="20" max="90" value="45">
+
+            <label>Font Family</label>
+            <select id="fontFamily">
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Verdana">Verdana</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Times New Roman">Times New Roman</option>
+            </select>
+
+            <label>Text Alignment</label>
+            <select id="textAlign">
+                <option value="center">Center</option>
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+            </select>
+
+            <hr>
+            <label>Frame Style</label>
+            <select id="frameStyle">
+                <option value="none">No Frame</option>
+                <option value="solid">Solid Frame</option>
+                <option value="dashed">Dashed Frame</option>
+                <option value="double">Double Frame</option>
+            </select>
+
+            <label>Frame Color</label>
+            <input type="color" id="frameColor" value="#ffffff">
+
+            <label>Frame Size</label>
+            <input type="range" id="frameSize" min="0" max="20" value="0">
+
+            <!-- EXTRA IMAGE UPLOAD -->
+            <label>Upload Extra Image</label>
+            <input type="file" id="extraImageUpload" accept="image/*">
+
+            <label>Extra Image Size</label>
+            <input type="range" id="extraImageSize" min="60" max="300" value="130">
+
+            <label>Extra Image X Position</label>
+            <input type="range" id="extraImageX" min="0" max="500" value="450">
+
+            <label>Extra Image Y Position</label>
+            <input type="range" id="extraImageY" min="0" max="500" value="30">
+
+            <label>Extra Image Rotate</label>
+            <input type="range" id="extraImageRotate" min="-180" max="180" value="0">
+
+            <label>Extra Image Opacity</label>
+            <input type="range" id="extraImageOpacity" min="20" max="100" value="100">
+
+            <label>Extra Image Roundness</label>
+            <input type="range" id="extraImageRadius" min="0" max="80" value="16">
+            <label>Extra Image Width</label>
+            <input type="range" id="extraImageWidth" min="60" max="500" value="180">
+
+            <label>Extra Image Height</label>
+            <input type="range" id="extraImageHeight" min="60" max="500" value="180">
+
+            <label>Crop Zoom</label>
+            <input type="range" id="extraCropZoom" min="100" max="250" value="100">
+
+            <label>Crop Position X</label>
+            <input type="range" id="extraCropX" min="0" max="100" value="50">
+
+            <label>Crop Position Y</label>
+            <input type="range" id="extraCropY" min="0" max="100" value="50">
+
+            <div class="tool-row">
+                <button onclick="flipExtraImageX()">Flip Horizontal</button>
+                <button onclick="flipExtraImageY()">Flip Vertical</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="fitExtraImageCover()">Crop Mode</button>
+                <button onclick="fitExtraImageContain()">Full Image</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="clearExtraImage()">Clear Image</button>
+                <button onclick="resetAllTools()">Reset Tools</button>
+            </div>
+
+            <hr>
+
+            <!-- MAIN IMAGE TOOLS -->
+            <label>Image Brightness</label>
+            <input type="range" id="imageBrightness" min="40" max="150" value="100">
+
+            <label>Image Blur</label>
+            <input type="range" id="imageBlur" min="0" max="8" value="0">
+
+            <label>Image Opacity</label>
+            <input type="range" id="imageOpacity" min="20" max="100" value="100">
+
+            <label>Template Image Zoom</label>
+            <input type="range" id="imageZoom" min="100" max="180" value="100">
+            <label>Image Fit</label>
+            <select id="imageFit">
+                <option value="contain">Show Full Image</option>
+                <option value="cover">Fill Canvas</option>
+                <option value="fill">Stretch Image</option>
+            </select>
+
+            <label>Image Contrast</label>
+            <input type="range" id="imageContrast" min="50" max="180" value="100">
+
+            <label>Image Grayscale</label>
+            <input type="range" id="imageGray" min="0" max="100" value="0">
+
+            <label>Dark Overlay</label>
+            <input type="range" id="overlayDark" min="0" max="70" value="0">
+
+            <label>Overlay Color</label>
+            <input type="color" id="overlayColor" value="#000000">
+
+            <hr>
+
+            <!-- ADVANCED TEXT TOOLS -->
+            <label>Title Font Size</label>
+            <input type="range" id="titleSize" min="20" max="100" value="45">
+
+            <label>Description Font Size</label>
+            <input type="range" id="descSize" min="12" max="50" value="22">
+
+            <label>Title Font Family</label>
+            <select id="titleFontFamily">
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Verdana">Verdana</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Impact">Impact</option>
+            </select>
+
+            <label>Description Font Family</label>
+            <select id="descFontFamily">
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Verdana">Verdana</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Times New Roman">Times New Roman</option>
+            </select>
+
+            <label>Text Shadow X</label>
+            <input type="range" id="shadowX" min="-10" max="10" value="3">
+
+            <label>Text Shadow Y</label>
+            <input type="range" id="shadowY" min="-10" max="10" value="3">
+
+            <label>Text Shadow Blur</label>
+            <input type="range" id="shadowBlur" min="0" max="20" value="8">
+
+            <label>Title Color</label>
+            <input type="color" id="titleColor" value="#ffffff">
+
+            <label>Description Color</label>
+            <input type="color" id="descColor" value="#ffffff">
+
+            <label>Text Opacity</label>
+            <input type="range" id="textOpacity" min="20" max="100" value="100">
+
+            <label>Line Height</label>
+            <input type="range" id="lineHeight" min="1" max="3" step="0.1" value="1.5">
+
+            <label>Letter Spacing</label>
+            <input type="range" id="letterSpacing" min="0" max="10" value="0">
+
+            <label>Rotate Text</label>
+            <input type="range" id="rotateText" min="-30" max="30" value="0">
+
+            <label>Move Text Up / Down</label>
+            <input type="range" id="moveTextY" min="20" max="500" value="420">
+
+            <label>Text Position X</label>
+            <input type="range" id="textPosX" min="0" max="450" value="50">
+
+            <label>Text Position Y</label>
+            <input type="range" id="textPosY" min="0" max="520" value="420">
+
+            <label>Text Box Width</label>
+            <input type="range" id="textBoxWidth" min="200" max="600" value="520">
+
+            <label>Text Transform</label>
+            <select id="textTransform">
+                <option value="none">Normal</option>
+                <option value="uppercase">Uppercase</option>
+                <option value="lowercase">Lowercase</option>
+                <option value="capitalize">Capitalize</option>
+            </select>
+
+            <label>Text Outline Color</label>
+            <input type="color" id="textOutlineColor" value="#000000">
+
+            <label>Text Outline Size</label>
+            <input type="range" id="textOutlineSize" min="0" max="5" value="0">
+
+            <hr>
+
+            <!-- TEXT BOX DESIGN -->
+            <label>Text Background</label>
+            <input type="color" id="textBgColor" value="#000000">
+
+            <label>Text Box Background Opacity</label>
+            <input type="range" id="textBoxOpacity" min="0" max="100" value="0">
+
+            <label>Text Border Color</label>
+            <input type="color" id="textBorderColor" value="#ffffff">
+
+            <label>Text Border Size</label>
+            <input type="range" id="textBorderSize" min="0" max="8" value="0">
+
+            <label>Text Box Roundness</label>
+            <input type="range" id="textBoxRadius" min="0" max="40" value="0">
+
+            <div class="tool-row">
+                <button onclick="addTextBackground()">Text BG</button>
+                <button onclick="removeTextBackground()">Remove BG</button>
+            </div>
+
+            <hr>
+
+            <!-- CANVAS TOOLS -->
+            <label>Canvas Border Color</label>
+            <input type="color" id="canvasBorderColor" value="#ffffff">
+
+            <label>Canvas Border Size</label>
+            <input type="range" id="canvasBorderSize" min="0" max="15" value="0">
+            <label>Poster Size</label>
+            <select id="posterSize">
+                <option value="square">Square Post</option>
+                <option value="story">Story</option>
+                <option value="banner">Banner</option>
+            </select>
+
+            <label>Canvas Background Color</label>
+            <input type="color" id="canvasBgColor" value="#ffffff">
+
+            <label>Text Shadow Color</label>
+            <input type="color" id="textShadowColor" value="#000000">
+
+            <hr>
+
+            <!-- SHAPE TOOLS -->
+            <label>Add Shape</label>
+            <select id="shapeType">
+                <option value="">No Shape</option>
+                <option value="circle">Circle</option>
+                <option value="rectangle">Rectangle</option>
+                <option value="line">Line</option>
+            </select>
+
+            <label>Shape Color</label>
+            <input type="color" id="shapeColor" value="#ffffff">
+
+            <label>Shape Size</label>
+            <input type="range" id="shapeSize" min="40" max="300" value="120">
+
+            <label>Shape X Position</label>
+            <input type="range" id="shapeX" min="0" max="550" value="80">
+
+            <label>Shape Y Position</label>
+            <input type="range" id="shapeY" min="0" max="550" value="80">
+
+            <label>Shape Rotate</label>
+            <input type="range" id="shapeRotate" min="-180" max="180" value="0">
+
+            <div class="tool-row">
+                <button onclick="addShape()">Add Shape</button>
+                <button onclick="removeShape()">Remove Shape</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addQuoteText()">Add Quote</button>
+                <button onclick="resetFullDesign()">Full Reset</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="toggleCanvasShadow()">Canvas Shadow</button>
+                <button onclick="duplicateText()">Duplicate Text</button>
+            </div>
+
+            <hr>
+
+            <!-- STICKERS -->
+            <label>Sticker Opacity</label>
+            <input type="range" id="stickerOpacity" min="20" max="100" value="100">
+
+            <label>Shape Opacity</label>
+            <input type="range" id="shapeOpacity" min="10" max="100" value="80">
+            <label>Add Sticker</label>
+            <select id="stickerSelect">
+                <option value="">No Sticker</option>
+                <option value="🎉">🎉 Party</option>
+                <option value="🔥">🔥 Fire</option>
+                <option value="❤️">❤️ Heart</option>
+                <option value="⭐">⭐ Star</option>
+                <option value="🎂">🎂 Cake</option>
+                <option value="🚀">🚀 Rocket</option>
+                <option value="📚">📚 Books</option>
+            </select>
+
+            <label>Sticker Size</label>
+            <input type="range" id="stickerSize" min="20" max="130" value="65">
+
+            <label>Sticker X Position</label>
+            <input type="range" id="stickerX" min="0" max="550" value="35">
+
+            <label>Sticker Y Position</label>
+            <input type="range" id="stickerY" min="0" max="550" value="35">
+
+            <label>Sticker Rotate</label>
+            <input type="range" id="stickerRotate" min="-180" max="180" value="0">
+
+            <div class="tool-row">
+                <button onclick="removeSticker()">Remove Sticker</button>
+                <button onclick="clearText()">Clear Text</button>
+            </div>
+
+            <hr>
+
+            <!-- SECOND TEXT BOX -->
+            <div class="tool-row">
+                <button onclick="addSecondText()">Add Text Box</button>
+                <button onclick="removeSecondText()">Remove Text Box</button>
+            </div>
+
+            <hr>
+            <hr>
+
+            <!-- WATERMARK / LOCK -->
+            <label>Watermark Text</label>
+            <input type="text" id="watermarkInput" placeholder="Example: DesignHub">
+
+            <div class="tool-row">
+                <button onclick="addWatermark()">Add Watermark</button>
+                <button onclick="removeWatermark()">Remove</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="lockText()">Lock Text</button>
+                <button onclick="unlockText()">Unlock Text</button>
+            </div>
+            <hr>
+
+            <!-- PRO TOOLS -->
+            <label>Preset Text Style</label>
+            <select id="presetTextStyle">
+                <option value="">Normal</option>
+                <option value="modern">Modern Bold</option>
+                <option value="elegant">Elegant</option>
+                <option value="fun">Fun Style</option>
+                <option value="luxury">Luxury</option>
+            </select>
+
+            <label>Background Gradient</label>
+            <select id="bgGradient">
+                <option value="">No Gradient</option>
+                <option value="linear-gradient(135deg, rgba(124,58,237,0.55), rgba(236,72,153,0.55))">Purple Pink
+                </option>
+                <option value="linear-gradient(135deg, rgba(245,158,11,0.55), rgba(239,68,68,0.55))">Orange Red</option>
+                <option value="linear-gradient(135deg, rgba(16,185,129,0.55), rgba(59,130,246,0.55))">Green Blue
+                </option>
+                <option value="linear-gradient(135deg, rgba(0,0,0,0.65), rgba(55,65,81,0.65))">Dark Premium</option>
+            </select>
+
+            <label>Button / Tag Text</label>
+            <input type="text" id="tagInput" placeholder="Example: Join Now">
+
+            <div class="tool-row">
+                <button onclick="addTag()">Add Tag</button>
+                <button onclick="removeTag()">Remove Tag</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addDate()">Add Date</button>
+                <button onclick="addPrice()">Add Price</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="autoCenterText()">Center Text</button>
+                <button onclick="randomDesign()">Random Design</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="undoDesign()">Undo</button>
+                <button onclick="redoDesign()">Redo</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addGlow()">Text Glow</button>
+                <button onclick="removeAllEffects()">Clear Effects</button>
+            </div>
+            <hr>
+
+            <!-- FINAL PRO TOOLS -->
+            <label>Custom Emoji / Sticker</label>
+            <input type="text" id="customEmojiInput" placeholder="Example: 💎">
+
+            <div class="tool-row">
+                <button onclick="addCustomEmoji()">Add Emoji</button>
+                <button onclick="duplicateSticker()">Duplicate Sticker</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="toggleGrid()">Show Grid</button>
+                <button onclick="snapTextCenter()">Snap Center</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="bringTextFront()">Text Front</button>
+                <button onclick="sendTextBack()">Text Back</button>
+            </div>
+
+            <label>Title Word Spacing</label>
+            <input type="range" id="titleWordSpacing" min="0" max="20" value="0">
+
+            <label>Description Word Spacing</label>
+            <input type="range" id="descWordSpacing" min="0" max="15" value="0">
+
+            <div class="tool-row">
+                <button onclick="finalPreview()">Final Preview</button>
+                <button onclick="clearAllStickers()">Clear Stickers</button>
+            </div>
+            <hr>
+
+            <!-- WOW TOOLS -->
+            <label>Upload Logo</label>
+            <input type="file" id="logoUpload" accept="image/*">
+
+            <label>Logo Size</label>
+            <input type="range" id="logoSize" min="40" max="200" value="80">
+
+            <label>Logo X Position</label>
+            <input type="range" id="logoX" min="0" max="550" value="30">
+
+            <label>Logo Y Position</label>
+            <input type="range" id="logoY" min="0" max="550" value="30">
+
+            <label>Logo Roundness</label>
+            <input type="range" id="logoRadius" min="0" max="100" value="50">
+
+            <label>Background Pattern</label>
+            <select id="patternSelect">
+                <option value="">No Pattern</option>
+                <option value="dots">Dots</option>
+                <option value="lines">Lines</option>
+                <option value="grid">Grid</option>
+            </select>
+
+            <div class="tool-row">
+                <button onclick="toggleGlassText()">Glass Text BG</button>
+                <button onclick="toggleTextVisibility()">Hide/Show Text</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addSaleBadge()">Sale Badge</button>
+                <button onclick="removeSaleBadge()">Remove Badge</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addConfetti()">Confetti</button>
+                <button onclick="clearConfetti()">Clear Confetti</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="toggleEditorTheme()">Dark/Light UI</button>
+                <button onclick="clearLogo()">Clear Logo</button>
+            </div>
+            <hr>
+
+            <!-- LAYER & QUICK ACTION TOOLS -->
+            <label>Quick Layers</label>
+            <select id="layerSelect">
+                <option value="text">Main Text</option>
+                <option value="sticker">Sticker</option>
+                <option value="shape">Shape</option>
+                <option value="extraImage">Extra Image</option>
+                <option value="logo">Logo</option>
+            </select>
+
+            <div class="tool-row">
+                <button onclick="bringLayerFront()">Bring Front</button>
+                <button onclick="sendLayerBack()">Send Back</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="moveTextUp()">Text Up</button>
+                <button onclick="moveTextDown()">Text Down</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="moveTextLeft()">Text Left</button>
+                <button onclick="moveTextRight()">Text Right</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="copyTextDesign()">Copy Text</button>
+                <button onclick="pasteTextDesign()">Paste Text</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="deleteSelectedLayer()">Delete Layer</button>
+                <button onclick="resetLayerPosition()">Reset Layer</button>
+            </div>
+
+            <hr>
+
+            <!-- QUICK FILTERS -->
+            <div class="tool-row">
+                <button onclick="applyBlackWhite()">B/W Filter</button>
+                <button onclick="applyWarmFilter()">Warm Filter</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="applyCoolFilter()">Cool Filter</button>
+                <button onclick="clearImageFilter()">Clear Filter</button>
+            </div>
+
+            <hr>
+
+            <!-- FRAME PRESETS -->
+            <label>Frame Preset</label>
+            <select id="framePreset">
+                <option value="">No Preset</option>
+                <option value="classic">Classic White</option>
+                <option value="premium">Premium Gold</option>
+                <option value="dark">Dark Frame</option>
+                <option value="soft">Soft Rounded</option>
+            </select>
+
+            <div class="tool-row">
+                <button onclick="applyFramePreset()">Apply Frame</button>
+                <button onclick="removeFramePreset()">Remove Frame</button>
+            </div>
+            <hr>
+
+            <!-- EXTRA PREMIUM TOOLS -->
+            <label>Badge Text</label>
+            <input type="text" id="badgeTextInput" placeholder="Example: NEW">
+
+            <label>Badge Color</label>
+            <input type="color" id="badgeColor" value="#ef4444">
+
+            <div class="tool-row">
+                <button onclick="addBadge()">Add Badge</button>
+                <button onclick="removeBadge()">Remove Badge</button>
+            </div>
+
+            <label>Footer Text</label>
+            <input type="text" id="footerTextInput" placeholder="Example: www.designhub.com">
+
+            <label>Footer Color</label>
+            <input type="color" id="footerColor" value="#ffffff">
+
+            <div class="tool-row">
+                <button onclick="addFooter()">Add Footer</button>
+                <button onclick="removeFooter()">Remove Footer</button>
+            </div>
+
+            <label>Canvas Rotate</label>
+            <input type="range" id="canvasRotate" min="-10" max="10" value="0">
+
+            <label>Canvas Opacity</label>
+            <input type="range" id="canvasOpacity" min="40" max="100" value="100">
+
+            <label>Text Gradient</label>
+            <select id="textGradient">
+                <option value="">Normal Text</option>
+                <option value="linear-gradient(90deg, #ffdd00, #ff0066)">Gold Pink</option>
+                <option value="linear-gradient(90deg, #00c6ff, #0072ff)">Blue</option>
+                <option value="linear-gradient(90deg, #00f260, #0575e6)">Green Blue</option>
+                <option value="linear-gradient(90deg, #ffffff, #d1d5db)">White Silver</option>
+            </select>
+
+            <div class="tool-row">
+                <button onclick="applyProStyle()">Pro Style</button>
+                <button onclick="clearProStyle()">Clear Pro</button>
+            </div>
+            <hr>
+
+            <!-- BUSINESS / EVENT TOOLS -->
+            <label>QR / Website Text</label>
+            <input type="text" id="qrTextInput" placeholder="Example: www.mywebsite.com">
+
+            <label>Social Media Handle</label>
+            <input type="text" id="socialInput" placeholder="Example: @designhub">
+
+            <label>Contact Number</label>
+            <input type="text" id="contactInput" placeholder="Example: 0300-1234567">
+
+            <label>Location Text</label>
+            <input type="text" id="locationInput" placeholder="Example: Karachi, Pakistan">
+
+            <label>Event Date</label>
+            <input type="date" id="eventDateInput">
+
+            <div class="tool-row">
+                <button onclick="addQRBox()">Add QR Box</button>
+                <button onclick="addSocial()">Add Social</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addContact()">Add Contact</button>
+                <button onclick="addLocation()">Add Location</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addEventDate()">Add Date</button>
+                <button onclick="removeInfoLabels()">Remove Labels</button>
+            </div>
+
+            <hr>
+
+            <!-- RIBBON TOOLS -->
+            <label>Ribbon Text</label>
+            <input type="text" id="ribbonTextInput" placeholder="Example: LIMITED OFFER">
+
+            <label>Ribbon Color</label>
+            <input type="color" id="ribbonColor" value="#ef4444">
+
+            <div class="tool-row">
+                <button onclick="addRibbon()">Add Ribbon</button>
+                <button onclick="removeRibbon()">Remove Ribbon</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addOverlayBox()">Overlay Box</button>
+                <button onclick="removeOverlayBox()">Remove Overlay</button>
+            </div>
+            <hr>
+
+            <!-- MARKETING TOOLS -->
+            <label>Star Rating</label>
+            <select id="ratingSelect">
+                <option value="">No Rating</option>
+                <option value="⭐">1 Star</option>
+                <option value="⭐⭐">2 Stars</option>
+                <option value="⭐⭐⭐">3 Stars</option>
+                <option value="⭐⭐⭐⭐">4 Stars</option>
+                <option value="⭐⭐⭐⭐⭐">5 Stars</option>
+            </select>
+
+            <label>Discount Text</label>
+            <input type="text" id="discountInput" placeholder="Example: 50% OFF">
+
+            <label>Product Price</label>
+            <input type="text" id="priceInput" placeholder="Example: Rs. 999">
+
+            <label>CTA Button Text</label>
+            <input type="text" id="ctaInput" placeholder="Example: Shop Now">
+
+            <label>CTA Button Color</label>
+            <input type="color" id="ctaColor" value="#7c3aed">
+
+            <label>Website Link</label>
+            <input type="text" id="websiteInput" placeholder="Example: www.brand.com">
+
+            <label>Email</label>
+            <input type="text" id="emailInput" placeholder="Example: info@brand.com">
+
+            <label>Hashtag</label>
+            <input type="text" id="hashtagInput" placeholder="Example: #DesignHub">
+
+            <label>Header Bar Text</label>
+            <input type="text" id="headerBarInput" placeholder="Example: GRAND OPENING">
+
+            <div class="tool-row">
+                <button onclick="addRating()">Add Rating</button>
+                <button onclick="addDiscount()">Add Discount</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addPrice()">Add Price</button>
+                <button onclick="addCTA()">Add CTA</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addWebsite()">Add Website</button>
+                <button onclick="addEmail()">Add Email</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addHashtag()">Add Hashtag</button>
+                <button onclick="addHeaderBar()">Header Bar</button>
+            </div>
+
+            <button onclick="removeMarketingElements()">Remove Marketing Elements</button>
+            <hr>
+
+            <!-- ANIMATION / EFFECT TOOLS -->
+            <label>Canvas Filter Preset</label>
+            <select id="filterPreset">
+                <option value="">No Filter</option>
+                <option value="vintage">Vintage</option>
+                <option value="cinematic">Cinematic</option>
+                <option value="bright">Bright</option>
+                <option value="soft">Soft</option>
+                <option value="dark">Dark Mood</option>
+            </select>
+
+            <label>Text Animation</label>
+            <select id="textAnimation">
+                <option value="">No Animation</option>
+                <option value="fade">Fade</option>
+                <option value="zoom">Zoom</option>
+                <option value="slide">Slide Up</option>
+                <option value="bounce">Bounce</option>
+            </select>
+
+            <label>Corner Style</label>
+            <select id="cornerStyle">
+                <option value="">Normal</option>
+                <option value="round">Rounded</option>
+                <option value="circle">Circle Feel</option>
+                <option value="sharp">Sharp</option>
+            </select>
+
+            <label>Canvas Shadow Strength</label>
+            <input type="range" id="canvasShadowStrength" min="0" max="80" value="25">
+
+            <label>Text Padding</label>
+            <input type="range" id="textPadding" min="0" max="40" value="0">
+
+            <label>Sticker Background Color</label>
+            <input type="color" id="stickerBgColor" value="#ffffff">
+
+            <div class="tool-row">
+                <button onclick="applyFilterPreset()">Apply Filter</button>
+                <button onclick="clearFilterPreset()">Clear Filter</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="applyTextAnimation()">Animate Text</button>
+                <button onclick="removeTextAnimation()">Remove Animation</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="applyCornerStyle()">Corner Style</button>
+                <button onclick="addStickerBg()">Sticker BG</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="removeStickerBg()">Remove BG</button>
+                <button onclick="resetCanvasLook()">Reset Canvas</button>
+            </div>
+            <hr>
+
+            <!-- LAYOUT / TYPOGRAPHY TOOLS -->
+            <label>Overlay Opacity</label>
+            <input type="range" id="customOverlayOpacity" min="0" max="100" value="0">
+
+            <label>Title Font Weight</label>
+            <select id="titleFontWeight">
+                <option value="normal">Normal</option>
+                <option value="bold">Bold</option>
+                <option value="lighter">Light</option>
+                <option value="900">Extra Bold</option>
+            </select>
+
+            <label>Description Font Weight</label>
+            <select id="descFontWeight">
+                <option value="normal">Normal</option>
+                <option value="bold">Bold</option>
+                <option value="lighter">Light</option>
+                <option value="700">Semi Bold</option>
+            </select>
+
+            <label>Title Line Height</label>
+            <input type="range" id="titleLineHeight" min="1" max="3" step="0.1" value="1.2">
+
+            <label>Description Line Height</label>
+            <input type="range" id="descLineHeight2" min="1" max="3" step="0.1" value="1.5">
+
+            <div class="tool-row">
+                <button onclick="addLeftPanel()">Left Panel</button>
+                <button onclick="addRightPanel()">Right Panel</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addCenterBox()">Center Box</button>
+                <button onclick="addDecorBorder()">Decor Border</button>
+            </div>
+
+            <button onclick="removeLayoutElements()">Remove Layout Elements</button>
+
+            <hr>
+
+            <!-- SMART EVENT / BRAND TOOLS -->
+            <label>Name / Person Text</label>
+            <input type="text" id="nameLabelInput" placeholder="Example: Mohtashim">
+
+            <label>Organizer / Brand Name</label>
+            <input type="text" id="brandLabelInput" placeholder="Example: DesignHub Studio">
+
+            <label>Time Text</label>
+            <input type="text" id="timeLabelInput" placeholder="Example: 8:00 PM">
+
+            <label>Ticket / Coupon Code</label>
+            <input type="text" id="couponInput" placeholder="Example: SAVE50">
+
+            <label>Divider Color</label>
+            <input type="color" id="dividerColor" value="#ffffff">
+
+            <label>Divider Width</label>
+            <input type="range" id="dividerWidth" min="100" max="550" value="350">
+
+            <div class="tool-row">
+                <button onclick="addNameLabel()">Add Name</button>
+                <button onclick="addBrandLabel()">Add Brand</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addTimeLabel()">Add Time</button>
+                <button onclick="addCoupon()">Add Coupon</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addDivider()">Add Divider</button>
+                <button onclick="addSpotlight()">Spotlight</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addBlurCard()">Blur Card</button>
+                <button onclick="removeSmartElements()">Remove Smart</button>
+            </div>
+            <hr>
+
+            <!-- CREATIVE TOOLS -->
+            <label>Callout Text</label>
+            <input type="text" id="calloutInput" placeholder="Example: Special Offer!">
+
+            <label>Arrow Direction</label>
+            <select id="arrowDirection">
+                <option value="right">Right</option>
+                <option value="left">Left</option>
+                <option value="up">Up</option>
+                <option value="down">Down</option>
+            </select>
+
+            <label>Review Text</label>
+            <input type="text" id="reviewInput" placeholder="Example: Best design ever!">
+
+            <label>Checklist Text</label>
+            <input type="text" id="checklistInput" placeholder="Example: Fast, Easy, Creative">
+
+            <label>Before / After Label</label>
+            <select id="beforeAfterSelect">
+                <option value="">No Label</option>
+                <option value="BEFORE">Before</option>
+                <option value="AFTER">After</option>
+                <option value="NEW">New</option>
+            </select>
+
+            <label>Timer Text</label>
+            <input type="text" id="timerInput" placeholder="Example: Ends Tonight">
+
+            <label>Profile Name</label>
+            <input type="text" id="profileInput" placeholder="Example: DesignHub">
+
+            <div class="tool-row">
+                <button onclick="addCallout()">Add Callout</button>
+                <button onclick="addArrow()">Add Arrow</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addReviewBox()">Review Box</button>
+                <button onclick="addChecklist()">Checklist</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addBeforeAfter()">Before/After</button>
+                <button onclick="addTimerBox()">Timer Box</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addProfileCircle()">Profile</button>
+                <button onclick="removeCreativeElements()">Remove Creative</button>
+            </div>
+            <hr>
+
+            <!-- ADVANCED DESIGN TOOLS -->
+            <label>Speech Bubble Text</label>
+            <input type="text" id="speechInput" placeholder="Example: Wow Offer!">
+
+            <label>Watermark Logo Text</label>
+            <input type="text" id="logoTextInput" placeholder="Example: DesignHub">
+
+            <label>Poster Label Text</label>
+            <input type="text" id="posterLabelInput" placeholder="Example: Premium Design">
+
+            <label>Circle Highlight Color</label>
+            <input type="color" id="circleHighlightColor" value="#ffffff">
+
+            <div class="tool-row">
+                <button onclick="addSpeechBubble()">Speech Bubble</button>
+                <button onclick="addLogoText()">Logo Text</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addGradientBorder()">Gradient Border</button>
+                <button onclick="addNeonFrame()">Neon Frame</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addTopFade()">Top Fade</button>
+                <button onclick="addBottomFade()">Bottom Fade</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addCircleHighlight()">Circle Highlight</button>
+                <button onclick="addTextBoxShadow()">Text Box Shadow</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addPosterLabel()">Poster Label</button>
+                <button onclick="removeAdvancedElements()">Remove Advanced</button>
+            </div>
+            <hr>
+
+            <!-- EXTRA UNIQUE TOOLS -->
+            <label>Quote Text</label>
+            <input type="text" id="quoteInput" placeholder="Example: Design is intelligence made visible">
+
+            <label>Testimonial Text</label>
+            <input type="text" id="testimonialInput" placeholder="Example: This tool is amazing!">
+
+            <label>Countdown Text</label>
+            <input type="text" id="countdownInput" placeholder="Example: 24 HOURS LEFT">
+
+            <label>Feature Tags</label>
+            <input type="text" id="featureTagsInput" placeholder="Example: Fast,Creative,Easy">
+
+            <div class="tool-row">
+                <button onclick="addQuoteBox()">Quote Box</button>
+                <button onclick="addTestimonial()">Testimonial</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addCountdownBadge()">Countdown</button>
+                <button onclick="addSponsoredLabel()">Sponsored</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addFeatureTags()">Feature Tags</button>
+                <button onclick="addDecorDots()">Decor Dots</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addWaveBottom()">Wave Bottom</button>
+                <button onclick="addDiagonalOverlay()">Diagonal Overlay</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addPremiumStamp()">Premium Stamp</button>
+                <button onclick="removeUniqueElements()">Remove Unique</button>
+            </div>
+            <hr>
+
+            <!-- PRODUCT POSTER TOOLS -->
+            <label>Product Name</label>
+            <input type="text" id="productNameInput" placeholder="Example: Premium Watch">
+
+            <label>Old Price</label>
+            <input type="text" id="oldPriceInput" placeholder="Example: Rs. 2500">
+
+            <label>New Price</label>
+            <input type="text" id="newPriceInput" placeholder="Example: Rs. 1499">
+
+            <div class="tool-row">
+                <button onclick="addProductFrame()">Product Frame</button>
+                <button onclick="addProductName()">Product Name</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addOldPrice()">Old Price</button>
+                <button onclick="addNewPrice()">New Price</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="addFreeDelivery()">Free Delivery</button>
+                <button onclick="addBestSeller()">Bestseller</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="alignAllLeft()">Align Left</button>
+                <button onclick="alignAllCenter()">Align Center</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="alignAllRight()">Align Right</button>
+                <button onclick="removeProductElements()">Remove Product</button>
+            </div>
+            <!-- BUTTONS -->
+            <div class="tool-row">
+                <button onclick="makeBold()">Bold</button>
+                <button onclick="makeItalic()">Italic</button>
+            </div>
+
+            <div class="tool-row">
+                <button onclick="makeUnderline()">Underline</button>
+                <button onclick="makeUppercase()">Uppercase</button>
+            </div>
+
+            <button onclick="toggleShadow()">Text Shadow</button>
+            <button onclick="saveDesign()">Save Design</button>
+            <button onclick="downloadDesign()">Download / Print</button>
+            <button onclick="printDesign()">Print / Save PDF</button>
+            <button class="danger-btn" onclick="backToGallery()">Back to Templates</button>
+
+        </div>
+
+        <!-- RIGHT PREVIEW AREA -->
+        <div class="editor-preview">
+
+            <div class="editor-top">
+                <h1>Live Canva Editor</h1>
+                <p>Drag the text box to move text anywhere on the design</p>
+            </div>
+
+            <div class="design-canvas" id="designCanvas">
+
+                <img id="templateImage" src="" alt="selected template">
+                <div id="leftPanelBox"></div>
+                <div id="speechBubbleBox"></div>
+                <div id="logoTextBox"></div>
+                <div id="topFadeBox"></div>
+                <div id="bottomFadeBox"></div>
+                <div id="circleHighlightBox"></div>
+                <div id="posterLabelBox"></div>
+                <div id="rightPanelBox"></div>
+                <div id="centerHighlightBox"></div>
+                <div id="decorBorderBox"></div>
+                <img id="logoImage" src="" alt="logo">
+                <div id="patternLayer"></div>
+                <div id="saleBadge">SALE</div>
+                <div id="confettiLayer"></div>
+                <div id="gridLayer"></div>
+
+                <div id="overlayLayer"></div>
+                <div id="contentCoverBox"></div>
+
+                <img id="extraImage" src="" alt="extra image">
+
+                <div id="stickerBox"></div>
+                <div id="duplicateStickerBox"></div>
+                <div id="shapeBox"></div>
+
+                <div class="text-layer" id="textLayer">
+                    <h1 id="posterTitle">Your Title</h1>
+                    <p id="posterDesc">Your description here</p>
+                </div>
+
+                <div class="second-text-layer" id="secondTextLayer">
+                    Double click to edit text
+                </div>
+                <div id="tagBox"></div>
+                <div id="watermarkBox"></div>
+                <div id="badgeBox">NEW</div>
+                <div id="footerBox"></div>
+                <div id="qrBox"></div>
+                <div id="socialBox"></div>
+                <div id="contactBox"></div>
+                <div id="locationBox"></div>
+                <div id="eventDateBox"></div>
+                <div id="ribbonBox"></div>
+                <div id="transparentOverlayBox"></div>
+                <div id="nameLabelBox"></div>
+                <div id="brandLabelBox"></div>
+                <div id="timeLabelBox"></div>
+                <div id="couponBox"></div>
+                <div id="productFrameBox"></div>
+                <div id="productNameBox"></div>
+                <div id="oldPriceBox"></div>
+                <div id="newPriceBox"></div>
+                <div id="freeDeliveryBox"></div>
+                <div id="bestSellerBox"></div>
+                <div id="dividerBox"></div>
+                <div id="spotlightBox"></div>
+                <div id="blurCardBox"></div>
+                <div id="calloutBox"></div>
+                <div id="arrowBox"></div>
+                <div id="reviewBox"></div>
+                <div id="checklistBox"></div>
+                <div id="beforeAfterBox"></div>
+                <div id="timerBox"></div>
+                <div id="profileCircleBox"></div>
+                <div id="quoteBox"></div>
+                <div id="testimonialBox"></div>
+                <div id="countdownBadge"></div>
+                <div id="sponsoredLabel"></div>
+                <div id="featureTagsBox"></div>
+                <div id="decorDotsBox"></div>
+                <div id="waveBottomBox"></div>
+                <div id="diagonalOverlayBox"></div>
+                <div id="premiumStampBox"></div>
+
+                <div id="ratingBox"></div>
+                <div id="discountCircle"></div>
+                <div id="priceBox"></div>
+                <div id="ctaButtonBox"></div>
+                <div id="websiteBox"></div>
+                <div id="emailBox"></div>
+                <div id="hashtagBox"></div>
+                <div id="headerBarBox"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="./js/editor.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/editor.js"></script>
+    <script src="./js/sidebar.js"></script>
+</body>
+
+</html>

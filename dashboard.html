@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>DesignHub - Dashboard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+  <nav class="top-nav">
+    <h2>DesignHub</h2>
+
+    <div class="nav-actions">
+      <button onclick="goSaved()">Saved Designs</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <section class="dashboard-page">
+    <div class="dashboard-hero">
+      <h1>What do you want to design?</h1>
+      <p>Select a category and start creating your design</p>
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card" onclick="openCategory('wedding')">
+        <div>💍</div>
+        <h2>Wedding</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('business')">
+        <div>💼</div>
+        <h2>Business</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('restaurant')">
+        <div>🍔</div>
+        <h2>Restaurant</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('instagram')">
+        <div>📱</div>
+        <h2>Instagram Post</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('birthday')">
+        <div>🎂</div>
+        <h2>Birthday</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('sale')">
+        <div>🏷️</div>
+        <h2>Sale Poster</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('education')">
+        <div>📚</div>
+        <h2>Education</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('motivation')">
+        <div>✨</div>
+        <h2>Motivation</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('youtube')">
+        <div>▶️</div>
+        <h2>YouTube Thumbnail</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('certificate')">
+        <div>🏆</div>
+        <h2>Certificate</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('resume')">
+        <div>📄</div>
+        <h2>Resume</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('invitation')">
+        <div>💌</div>
+        <h2>Invitation</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('travel')">
+        <div>✈️</div>
+        <h2>Travel Poster</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('fitness')">
+        <div>🏋️</div>
+        <h2>Fitness Poster</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('foodmenu')">
+        <div>🍽️</div>
+        <h2>Food Menu</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('fashion')">
+        <div>👗</div>
+        <h2>Fashion Poster</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('event')">
+        <div>🎤</div>
+        <h2>Event Poster</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('quote')">
+        <div>💬</div>
+        <h2>Quote Poster</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('realestate')">
+        <div>🏠</div>
+        <h2>Real Estate</h2>
+      </div>
+
+      <div class="category-card" onclick="openCategory('portfolio')">
+        <div>🧑‍💻</div>
+        <h2>Portfolio Cover</h2>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="./js/dashboard.js"></script>
+</body>
+
+</html>
